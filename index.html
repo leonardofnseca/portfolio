@@ -43,18 +43,17 @@ a{color:inherit}
 .draw{position:absolute;overflow:visible}
 .fade{opacity:0;transform:translateY(1.2cqw);transition:opacity .8s,transform .8s}
 .in .fade{opacity:1;transform:none}
-/* capa */
-.name{position:absolute;left:3.2cqw;top:6cqw;display:flex;align-items:baseline;font-weight:400}
-.leo{display:block;font:900 31cqw/.8 'Inter Tight',sans-serif;letter-spacing:-.065em;color:transparent;background:radial-gradient(circle at 28% 42%,#9be873 0,#7ED957 10%,transparent 34%),radial-gradient(circle at 62% 60%,#4FA82E 0,transparent 40%),radial-gradient(circle at 85% 30%,#2b5e18 0,transparent 35%),repeating-radial-gradient(circle at 40% 50%,#141414 0 2px,#1d1d1d 2px 4px);background-size:140% 140%;-webkit-background-clip:text;background-clip:text;clip-path:inset(100% 0 0 0);transition:clip-path 1.5s cubic-bezier(.7,0,.2,1);animation:pan 14s ease-in-out infinite alternate}
-@keyframes pan{to{background-position:100% 60%}}
-.in .leo{clip-path:inset(0 0 0 0)}
-.nardo{font-size:11cqw;line-height:1;margin-left:.6cqw;letter-spacing:-.02em;opacity:0;transition:1s .9s}
-.in .nardo{opacity:1}
-.sobre{position:absolute;left:43cqw;top:33.5cqw;font-size:11cqw;line-height:1;letter-spacing:-.02em;opacity:0;transition:1s 1.3s}
-.in .sobre{opacity:1}
-.cap-txt{position:absolute;right:4cqw;bottom:4cqw;width:30cqw}
-.tags{position:absolute;left:4cqw;bottom:4cqw;display:flex;gap:1cqw;flex-wrap:wrap}
-.tags b,.chip{font:500 max(11px,1cqw)/1 'JetBrains Mono',monospace;border:1px solid currentColor;padding:.6cqw .9cqw;border-radius:99px}
+/* capa: retrato */
+#capa .hd{right:48cqw}
+.cap-photo{position:absolute;top:0;right:0;bottom:0;width:44cqw;z-index:1}
+.cap-photo.duo span{left:1.6cqw;bottom:1.4cqw}
+.cap-left{position:absolute;left:4cqw;top:8cqw;bottom:5cqw;width:48cqw;display:flex;flex-direction:column;justify-content:center;gap:3.6cqw}
+.cap-name{font-weight:400;display:flex;flex-direction:column;align-items:flex-start}
+.cn1{font:900 10.2cqw/.88 'Inter Tight',sans-serif;letter-spacing:-.055em}
+.cn2{position:relative;font-size:12.6cqw;line-height:.92;letter-spacing:-.015em}
+.cap-ann{position:absolute;left:calc(100% + 1.2cqw);top:24%;display:flex;align-items:center;gap:.6cqw;font-size:2.1cqw;letter-spacing:0;line-height:1;white-space:nowrap;transform:rotate(-5deg);transform-origin:left center}
+.cap-ann svg{position:relative;width:7.5cqw;height:3cqw;flex:none}
+.cap-role{font-size:max(12px,1.5cqw);line-height:1.55}
 /* sobre */
 .oi{position:absolute;left:4cqw;top:9cqw;font:900 6.4cqw/.95 'Inter Tight',sans-serif;letter-spacing:-.045em}
 .oi .serif{font-weight:400;letter-spacing:-.01em}
@@ -181,11 +180,20 @@ a{color:inherit}
 .cont b{display:block;font:500 max(10px,.85cqw)/1 'JetBrains Mono',monospace;color:var(--gd);margin-bottom:.8cqw}
 .cont div{display:grid;grid-template-columns:repeat(5,1fr);gap:.5cqw}
 .cont .v{aspect-ratio:9/16}.cont .q{aspect-ratio:1;align-self:end}
-/* referências */
-.refs{position:absolute;left:4cqw;right:4cqw;top:17cqw;display:flex;flex-wrap:wrap;gap:1cqw 2.6cqw;align-items:baseline}
-.refs span{font:900 4.6cqw/1.1 'Inter Tight',sans-serif;letter-spacing:-.04em}
-.refs span:nth-child(3n+2){font:italic 400 5.2cqw/1.1 'Instrument Serif',serif;letter-spacing:-.01em}
-.refs span:nth-child(4n){font:500 2.4cqw/1.1 'JetBrains Mono',monospace;letter-spacing:0;color:var(--mut)}
+/* referências: letreiros */
+.marq{position:absolute;left:0;right:0;top:19cqw}
+.lane{position:relative;overflow:hidden;height:9cqw;display:flex;align-items:center;border-top:1px solid var(--ink)}
+.lane:last-child{border-bottom:1px solid var(--ink)}
+.lane>b{position:absolute;z-index:2;left:0;top:1px;bottom:1px;display:flex;align-items:center;padding:0 5cqw 0 4cqw;background:linear-gradient(90deg,var(--paper) calc(100% - 4cqw),rgba(241,240,236,0));font:500 max(10px,.9cqw)/1 'JetBrains Mono',monospace;color:var(--mut);white-space:nowrap}
+.track{display:flex;align-items:center;flex:none;white-space:nowrap;will-change:transform;animation:mq var(--t,40s) linear infinite}
+.lane.r .track{animation-direction:reverse}
+.lane:hover .track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.track i{font-style:normal;color:var(--gd);margin:0 .55em}
+.lane.l0 .track{font:900 5cqw/1 'Inter Tight',sans-serif;letter-spacing:-.04em}
+.lane.l1 .track{font:italic 400 5.6cqw/1 'Instrument Serif',serif;letter-spacing:-.01em}
+.lane.l2 .track{font:400 2.6cqw/1 'JetBrains Mono',monospace}
+.lane.l2 .track i{margin:0 .8em}
 /* resto */
 .vids{position:absolute;right:4cqw;top:9cqw;width:50cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:1cqw}
 .vids .duo{aspect-ratio:9/16;border-radius:.8cqw}
@@ -193,12 +201,18 @@ a{color:inherit}
 .vids .duo:nth-child(n+4){aspect-ratio:1}
 .go{position:absolute;left:4cqw;bottom:6cqw;display:inline-flex;align-items:center;gap:1.4cqw;background:var(--ink);color:var(--g);text-decoration:none;font:900 3cqw/1 'Inter Tight',sans-serif;letter-spacing:-.03em;padding:1.8cqw 2.6cqw;border-radius:99px;transition:transform .3s,background .3s}
 .go:hover,.go:focus-visible{transform:translateX(.8cqw);background:#000}
-/* obrigado */
-.tchau{position:absolute;left:4cqw;top:9cqw;font:900 18cqw/.85 'Inter Tight',sans-serif;letter-spacing:-.06em}
-.sig{position:absolute;left:47cqw;top:25.5cqw;font:italic 400 7cqw/1 'Instrument Serif',serif;color:var(--g);transform:rotate(-6deg)}
-.timer{position:absolute;left:4cqw;top:36cqw;width:50cqw;font:800 2.6cqw/1.15 'Inter Tight',sans-serif;letter-spacing:-.02em;color:#EDEBE6}
-.contato{position:absolute;left:4cqw;bottom:4.5cqw;display:flex;gap:2.4cqw;flex-wrap:wrap}
-.contato a{font:500 max(12px,1.2cqw)/1 'JetBrains Mono',monospace;color:#EDEBE6;text-decoration:none;border-bottom:1px solid var(--g);padding-bottom:.3cqw}
+/* obrigado: bilhete */
+.fim-l{position:absolute;left:4cqw;top:8cqw;bottom:5cqw;width:48cqw;display:flex;flex-direction:column;justify-content:center;gap:2.8cqw}
+.tchau{position:relative;align-self:flex-start;font:italic 400 15cqw/.9 'Instrument Serif',serif;letter-spacing:-.02em;padding-bottom:3.4cqw}
+.tchau .draw{left:-1%;bottom:0;width:102%;height:3cqw}
+.fim-p{font:800 2.7cqw/1.12 'Inter Tight',sans-serif;letter-spacing:-.02em;max-width:44cqw}
+.timer{font:400 max(12px,1.25cqw)/1.5 'JetBrains Mono',monospace;color:#2f6a19;min-height:1.5em}
+.card{position:absolute;right:4cqw;top:9cqw;bottom:5.5cqw;width:36cqw;background:#141414;color:#EDEBE6;border-radius:2cqw;padding:3cqw 3cqw 2.4cqw;display:flex;flex-direction:column}
+.card .lbl{font:500 max(11px,1.1cqw)/1 'JetBrains Mono',monospace;color:var(--g);margin-bottom:1.6cqw}
+.card a{font:500 max(12px,1.35cqw)/1.2 'JetBrains Mono',monospace;color:#EDEBE6;text-decoration:none;padding:1.3cqw 0;border-bottom:1px solid #333;transition:color .2s}
+.card a:first-of-type{border-top:1px solid #333}
+.card a:hover,.card a:focus-visible{color:var(--g);outline:none}
+.sig{margin-top:auto;padding-top:3.2cqw;align-self:flex-end;font:italic 400 4.8cqw/1 'Instrument Serif',serif;color:var(--g);transform:rotate(-5deg);transform-origin:right bottom;white-space:nowrap}
 /* cursor e dica */
 .nib{position:fixed;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--g);opacity:.85;pointer-events:none;z-index:9;transition:width .2s,height .2s,margin .2s;display:none}
 .nib.big{width:34px;height:34px;margin:-17px 0 0 -17px}
@@ -215,7 +229,7 @@ a{color:inherit}
 .duo.has-img{background:var(--g)}
 .duo.has-img::after{opacity:.18}
 .duo.has-img>span{display:none}
-.leo.has-img{background:var(--photo) center/cover,#7ED957;background-blend-mode:luminosity;background-size:cover;-webkit-background-clip:text;background-clip:text;animation:none}
+
 /* ===== mobile: abaixo de 700px vira rolagem normal, uma coluna ===== */
 @media (max-width:699px){
   html,body{height:auto;overflow:visible;background:var(--paper)}
@@ -235,15 +249,15 @@ a{color:inherit}
   .hint{display:none}
   .dock{right:12px;bottom:12px}
   /* capa */
-  #capa .stage{min-height:100svh;align-content:space-between}
-  .name{flex-wrap:wrap;margin-top:8px}
-  .leo{font-size:46cqw}
-  .nardo{font-size:17cqw}
-  .sobre{font-size:17cqw;justify-self:end;margin-top:-6px!important}
-  #capa .note{justify-self:end;margin-top:-8px!important}
-  .tags{gap:8px}
-  .tags b,.chip{font-size:12px;padding:8px 12px}
-  .cap-txt{font-size:14px}
+  #capa .hd{right:auto}
+  #capa .cap-photo{order:-2;width:calc(100% + 40px)!important;max-width:none;margin:-2px -20px 0!important;aspect-ratio:4/5;height:auto}
+  .cap-left{gap:22px}
+  .cap-name{position:relative;padding-top:58px}
+  .cn1{font-size:19cqw}
+  .cn2{position:static;font-size:23cqw}
+  .cap-ann{left:auto;right:4px;top:6px;font-size:22px;transform:rotate(-4deg);transform-origin:right center;flex-direction:row-reverse}
+  .cap-ann svg{width:44px;height:22px;margin:0 -8px 0 -6px;transform:rotate(-90deg)}
+  .cap-role{font-size:14px}
   /* sobre */
   .bio{font-size:16px}
   .bio p+p{margin-top:14px}
@@ -346,10 +360,12 @@ a{color:inherit}
   .cont b{font-size:11px;margin-bottom:9px}
   .cont div{gap:6px}
   /* referências */
-  .refs{gap:8px 18px}
-  .refs span{font-size:9cqw}
-  .refs span:nth-child(3n+2){font-size:10cqw}
-  .refs span:nth-child(4n){font-size:4.6cqw}
+  #refs .marq{width:calc(100% + 40px)!important;max-width:none;margin:6px -20px 0!important}
+  .lane{height:auto;min-height:76px;padding:24px 0 12px}
+  .lane>b{align-items:flex-start;padding:8px 24px 0 20px;font-size:10px;background:none}
+  .lane.l0 .track{font-size:11cqw}
+  .lane.l1 .track{font-size:12cqw}
+  .lane.l2 .track{font-size:5.6cqw}
   #refs .note{justify-self:end}
   /* resto */
   .vids{gap:8px}
@@ -357,20 +373,24 @@ a{color:inherit}
   .vids .duo::before{margin:-10px 0 0 -7px;border-left-width:17px;border-top-width:10px;border-bottom-width:10px}
   .go{justify-self:start;font-size:22px;padding:18px 26px;gap:12px}
   /* obrigado */
-  .tchau{font-size:22cqw}
-  .sig{font-size:12cqw;margin-top:-4cqw!important;justify-self:end}
-  .timer{font-size:22px}
-  .contato{flex-direction:column;gap:14px;margin-top:20px!important}
-  .contato a{font-size:14px}
+  .fim-l{gap:20px}
+  .tchau{font-size:27cqw;padding-bottom:10px}
+  .tchau .draw{height:16px;bottom:0}
+  .fim-p{max-width:none}
+  .fim-p{font-size:24px}
+  .timer{font-size:13px}
+  .card{border-radius:20px;padding:24px 22px 20px;margin-top:10px!important}
+  .card .lbl{font-size:12px;margin-bottom:12px}
+  .card a{font-size:14px;padding:14px 0}
+  .sig{font-size:11cqw;padding-top:26px}
   .hd{order:-3}
   .stage>.pol{aspect-ratio:auto!important;padding:8px 8px 10px}
   .pol i{position:static;height:auto;display:block;margin-top:8px;font-size:15px;line-height:1.05}
   .stage>.story{height:auto;aspect-ratio:9/16}
-  .timer{margin-top:10px!important}
   .dock{position:static;justify-content:center;padding:28px 0 36px;background:var(--paper)}
   .dock>*{background:none}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.leo{clip-path:none}.nardo,.sobre,.fade,.grid9 .duo,.sheet div{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fade,.grid9 .duo,.sheet div{opacity:1;transform:none}}
 /* ===== pdf: uma página 16:9 por slide ===== */
 @page{size:13.333in 7.5in;margin:0}
 @media print{
@@ -382,7 +402,7 @@ a{color:inherit}
   .stage{width:13.333in;height:7.5in;aspect-ratio:auto;box-shadow:none}
   .nib,.dock,.again{display:none!important}
   .lp{transform:none!important}
-  .leo{clip-path:none!important}
+  #timer{visibility:hidden}
   .aura{filter:none}
 }
 </style>
@@ -391,13 +411,11 @@ a{color:inherit}
 <div class="deck" id="deck">
 
 <section class="slide" id="capa"><div class="stage" data-hd="portfólio · 2026|belo horizonte">
-  <h1 class="name" aria-label="Leonardo Fonseca"><span class="leo">leo</span><span class="nardo serif">nardo</span></h1>
-  <div class="sobre serif"><span class="mk auto" data-d="2200">Fonseca</span></div>
-  <div class="serif note fade" style="position:absolute;left:79cqw;top:29cqw;font-size:2.1cqw;transform:rotate(-5deg);transition-delay:3s">eu, no caso</div>
-  <svg class="draw auto" data-d="2900" style="left:79cqw;top:33.5cqw;width:5cqw;height:4.5cqw" viewBox="0 0 60 50"><path pathLength="1" d="M30 4 C 30 22, 22 36, 6 44 M8 32 L5 45 L18 44"/></svg>
-  <div class="mono mut ph-note" style="position:absolute;left:4.2cqw;top:46cqw">[ sua foto em duotone entra dentro das letras ]</div>
-  <p class="cap-txt mono">analista de marketing. do plano ao <span class="mk">post</span>.</p>
-  <div class="tags"><b>estratégia</b><b>conteúdo</b><b>crm</b><b>vídeo</b></div>
+  <div class="cap-photo duo" data-src="img/capa.jpg" data-key="capa"><span>sua foto, duotone</span></div>
+  <div class="cap-left">
+    <h1 class="cap-name" aria-label="Leonardo Fonseca"><span class="cn1">Leonardo</span><span class="cn2 serif">Fonseca<span class="cap-ann serif note fade" style="transition-delay:1.2s" aria-hidden="true">eu, no caso<svg class="draw auto" data-d="1800" viewBox="0 0 60 34"><path pathLength="1" d="M2 20 C 18 4, 40 4, 56 16 M46 8 L57 16 L47 26"/></svg></span></span></h1>
+    <p class="cap-role mono">analista de marketing.<br>do plano ao <span class="mk auto" data-d="1300">post</span>.</p>
+  </div>
 </div></section>
 
 <section class="slide" id="sobre"><div class="stage" data-hd="sobre|oi">
@@ -433,7 +451,7 @@ a{color:inherit}
 
 <section class="slide" id="refs"><div class="stage" data-hd="o que eu ando olhando|repertório">
   <h2 class="h2">o que eu ando <span class="serif" style="font-weight:400">olhando</span></h2>
-  <div class="refs"><span>MYSA</span><span>I Love Sexy Minds</span><span>Gary Vee</span><span>Nude Project</span><span>V4 Company</span><span>Mundo do Marketing</span><span>Copy que Pariu</span><span>Forbes</span><span>Pinterest</span></div>
+  <div class="marq" id="marq"></div>
   <div class="serif note" style="position:absolute;right:5cqw;bottom:6cqw;font-size:2.1cqw;transform:rotate(-3deg)">e por aí vai</div>
 </div></section>
 
@@ -444,18 +462,35 @@ a{color:inherit}
   <a class="go" href="https://linktr.ee/leonardofnseca" target="_blank" rel="noopener">abrir o resto <span aria-hidden="true">→</span></a>
 </div></section>
 
-<section class="slide" id="fim"><div class="stage dark" data-hd="obrigado|até já">
-  <div class="aura" style="right:-22cqw;top:-18cqw"></div>
-  <div class="tchau">obrigado.</div>
-  <div class="sig">Leonardo Fonseca</div>
-  <p class="timer" id="timer">Se você chegou até aqui, a gente já devia estar conversando.</p>
-  <div class="contato"><a href="https://linktr.ee/leonardofnseca" target="_blank" rel="noopener">linktr.ee/leonardofnseca</a><a href="https://www.instagram.com/leonardofnseca/" target="_blank" rel="noopener">@leonardofnseca</a><span class="mono" style="color:#EDEBE6">leonardoffnseca@gmail.com</span></div>
+<section class="slide" id="fim"><div class="stage" data-hd="obrigado|até já">
+  <div class="fim-l">
+    <div class="tchau">obrigado.<svg class="draw auto" data-d="700" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 19 C 50 9, 96 25, 150 15 S 248 8, 296 15"/></svg></div>
+    <p class="fim-p">Se você chegou até aqui, a gente já devia estar conversando.</p>
+    <p class="timer" id="timer" aria-live="polite"></p>
+  </div>
+  <div class="card">
+    <div class="lbl">[ contato ]</div>
+    <a href="https://linktr.ee/leonardofnseca" target="_blank" rel="noopener">linktr.ee/leonardofnseca</a>
+    <a href="mailto:leonardoffnseca@gmail.com">leonardoffnseca@gmail.com</a>
+    <a href="https://www.instagram.com/leonardofnseca/" target="_blank" rel="noopener">@leonardofnseca</a>
+    <div class="sig">Leonardo Fonseca</div>
+  </div>
 </div></section>
 
 </div>
 <div class="nib" id="nib"></div>
 <div class="dock"><a class="pdf" href="portfolio.pdf" download="Leonardo-Fonseca-portfolio.pdf">baixar pdf</a><span class="hint">↑ ↓ pra navegar</span></div>
 <script>
+// ===== letreiros da página "o que eu ando olhando": edite as marcas aqui =====
+// sentido: 'esquerda' ou 'direita' · vel: 1 é a velocidade normal, menor é mais lento
+const LETREIROS = [
+  {rotulo: 'moda', sep: '✳', sentido: 'esquerda', vel: 1,
+   marcas: ['MYSA', 'Nude Project', 'Wasted', 'Chaouiche']},
+  {rotulo: 'marketing e negócios', sep: '/', sentido: 'direita', vel: 1,
+   marcas: ['Gary Vee', 'G4', 'Alex Hormozi', 'McKinsey Brasil', 'Blank Partners', 'Agência Koko', 'Bits to Brands', 'Copy que Pariu', 'Mundo do Marketing', 'Cimed']},
+  {rotulo: 'cultura e mídia', sep: '·', sentido: 'esquerda', vel: .55,
+   marcas: ['I Love Sexy Minds', 'The News', 'Café com Seu Dinheiro', 'Forbes', 'Pinterest']}
+];
 {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(pointer: fine)').matches;
@@ -628,21 +663,33 @@ for (const el of document.querySelectorAll('.stage > [style]')) {
 // imagens: cada placeholder vira img/<slide>-<n>.jpg (lista em img/LEIA.md)
 for (const sl of document.querySelectorAll('.slide')) {
   sl.querySelectorAll('.duo').forEach((d, n) => {
-    const key = `${sl.id}-${n + 1}`, src = `img/${key}.jpg`;
+    const key = d.dataset.key || `${sl.id}-${n + 1}`, src = d.dataset.src || `img/${key}.jpg`;
     d.dataset.img = key;
     const im = new Image();
     im.onload = () => { im.alt = d.textContent.trim(); im.decoding = 'async'; d.prepend(im); d.classList.add('has-img'); };
     im.src = src;
   });
 }
-{
-  const im = new Image(), leo = document.querySelector('.leo');
-  im.onload = () => { leo.style.setProperty('--photo', 'url(img/capa.jpg)'); leo.classList.add('has-img'); document.querySelector('.ph-note').hidden = true; };
-  im.src = 'img/capa.jpg';
-}
+
+// letreiros: cada faixa repete a lista até cobrir a largura, depois duplica pra o loop não pular
+const marq = document.getElementById('marq');
+const esc = t => t.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+marq.innerHTML = LETREIROS.map((l, i) => `<div class="lane l${i}${l.sentido === 'direita' ? ' r' : ''}" role="group" aria-label="${esc(l.rotulo)}: ${esc(l.marcas.join(', '))}"><b aria-hidden="true">${esc(l.rotulo)}</b><div class="track" aria-hidden="true"></div></div>`).join('');
+const fillLanes = () => marq.querySelectorAll('.lane').forEach((ln, i) => {
+  const l = LETREIROS[i], tr = ln.querySelector('.track');
+  const set = l.marcas.map(m => `<span>${esc(m)}</span><i>${esc(l.sep)}</i>`).join('');
+  tr.innerHTML = set;
+  tr.style.marginLeft = ln.querySelector('b').offsetWidth + 'px';
+  const n = Math.max(1, Math.ceil(ln.clientWidth / (tr.scrollWidth || 1)));
+  tr.innerHTML = set.repeat(n * 2);
+  tr.style.setProperty('--t', (tr.scrollWidth / 2) / (ln.clientWidth * .085 * l.vel) + 's');
+});
+fillLanes();
+document.fonts.ready.then(fillLanes);
+let laneT;
+addEventListener('resize', () => { clearTimeout(laneT); laneT = setTimeout(fillLanes, 200); });
 
 const t0 = Date.now(), timer = document.getElementById('timer');
-const timerTxt = timer.textContent;
 const seen = new Set();
 const io = new IntersectionObserver(es => {
   for (const e of es) {
@@ -651,7 +698,7 @@ const io = new IntersectionObserver(es => {
     st.classList.add('in');
     if (st.closest('#fim')) {
       const min = Math.floor((Date.now() - t0) / 60000);
-      timer.textContent = min < 1 ? 'Menos de um minuto. Justo. Os vídeos tão no link.' : `Você ficou ${min} ${min === 1 ? 'minuto' : 'minutos'} aqui. Isso já é mais que um story.`;
+      timer.textContent = min < 1 ? 'menos de um minuto. justo. os vídeos tão no link.' : `você ficou ${min} ${min === 1 ? 'minuto' : 'minutos'} aqui. isso já é mais que um story.`;
     }
     if (st.closest('#tom') && !auto && !seen.has(st)) auto = setInterval(() => setTone((ti + 1) % tones.length), 2600);
     if (seen.has(st)) continue;
@@ -700,7 +747,6 @@ const prepPrint = () => {
   clearInterval(auto); auto = null;
   ti = 0; msg.textContent = tones[0][1]; msg.classList.remove('out');
   sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.i === '0'));
-  timer.textContent = timerTxt;
   msgs.innerHTML = '';
   for (const s of script) s.t === 'in' ? add('m i', s.x, s.b) : s.t === 'out' ? add('m o', s.x) : add('tg', s.x);
 };
