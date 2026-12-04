@@ -54,6 +54,8 @@ a{color:inherit}
 .cap-ann{position:absolute;left:calc(100% + 1.2cqw);top:24%;display:flex;align-items:center;gap:.6cqw;font-size:2.1cqw;letter-spacing:0;line-height:1;white-space:nowrap;transform:rotate(-5deg);transform-origin:left center}
 .cap-ann svg{position:relative;width:7.5cqw;height:3cqw;flex:none}
 .cap-role{font-size:max(12px,1.5cqw);line-height:1.55}
+.tags{display:flex;gap:1cqw;flex-wrap:wrap;margin-top:-1.6cqw}
+.tags b{font:500 max(11px,1cqw)/1 'JetBrains Mono',monospace;border:1px solid currentColor;padding:.6cqw .9cqw;border-radius:99px}
 /* sobre */
 .oi{position:absolute;left:4cqw;top:9cqw;font:900 6.4cqw/.95 'Inter Tight',sans-serif;letter-spacing:-.045em}
 .oi .serif{font-weight:400;letter-spacing:-.01em}
@@ -121,6 +123,8 @@ a{color:inherit}
 .leg{margin-top:.5cqw;font:400 max(10px,.85cqw)/1.25 'JetBrains Mono',monospace;color:var(--mut)}
 .cont .leg{margin-top:.4cqw;font-size:max(9px,.72cqw)}
 .cont .fq{align-self:end}
+@media (hover:hover) and (pointer:fine){.leg{opacity:0;transition:opacity .2s}.fig .duo:hover+.leg{opacity:1}}
+@media print{.leg{opacity:1!important}}
 .screen{position:absolute;background:#141414;border-radius:2cqw;padding:1.2cqw;color:#ecece9;box-shadow:0 2cqw 4cqw -2cqw rgba(0,0,0,.5);overflow:hidden}
 /* whatsapp */
 .ph-top{display:flex;align-items:center;gap:.8cqw;padding:.4cqw .4cqw 1cqw;border-bottom:1px solid #2a2a2a;font-size:max(11px,1.05cqw)}
@@ -157,7 +161,7 @@ a{color:inherit}
 .in .grid9 .duo{opacity:1;transform:none}
 .story{position:absolute;width:11cqw;height:19.6cqw;border-radius:1.2cqw}
 .st{border-radius:1.2cqw}
-.st::before{content:"";position:absolute;left:0;right:0;top:0;height:42%;z-index:1;pointer-events:none;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0))}
+.st.tt::before{content:"";position:absolute;left:0;right:0;top:0;height:42%;z-index:1;pointer-events:none;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0))}
 .st b{position:absolute;left:1cqw;top:1.4cqw;z-index:2;font:900 1.7cqw/1 'Inter Tight',sans-serif;color:#fff;letter-spacing:-.02em;text-transform:uppercase}
 /* google + planilha */
 .gcard{position:absolute;background:#fff;border-radius:1.4cqw;padding:1.6cqw;box-shadow:0 1.6cqw 3.4cqw -2cqw rgba(0,0,0,.35)}
@@ -290,6 +294,8 @@ a{color:inherit}
   .cap-ann{left:auto;right:4px;top:6px;font-size:22px;transform:rotate(-4deg);transform-origin:right center;flex-direction:row-reverse}
   .cap-ann svg{width:44px;height:22px;margin:0 -8px 0 -6px;transform:rotate(-90deg)}
   .cap-role{font-size:14px}
+  .tags{gap:8px;margin-top:-6px}
+  .tags b{font-size:11px;padding:6px 9px}
   /* sobre */
   .bio{font-size:16px}
   .bio p+p{margin-top:14px}
@@ -448,10 +454,11 @@ a{color:inherit}
 <div class="deck" id="deck">
 
 <section class="slide" id="capa"><div class="stage" data-hd="portfólio · 2026|belo horizonte">
-  <div class="cap-photo duo" data-key="capa"><span>sua foto, duotone</span></div>
+  <div class="cap-photo duo" data-key="capa"></div>
   <div class="cap-left">
     <h1 class="cap-name" aria-label="Leonardo Fonseca"><span class="cn1">Leonardo</span><span class="cn2 serif">Fonseca<span class="cap-ann serif note fade" style="transition-delay:1.2s" aria-hidden="true">eu, no caso<svg class="draw auto" data-d="1800" viewBox="0 0 60 34"><path pathLength="1" d="M2 20 C 18 4, 40 4, 56 16 M46 8 L57 16 L47 26"/></svg></span></span></h1>
     <p class="cap-role mono">analista de marketing.<br>do plano ao <span class="mk auto" data-d="1300">post</span>.</p>
+    <div class="tags"><b>estratégia</b><b>conteúdo</b><b>crm</b><b>vídeo</b></div>
   </div>
 </div></section>
 
@@ -461,9 +468,9 @@ a{color:inherit}
     <p>Comecei no administrativo, passei por vendas e atendimento técnico e cheguei no marketing pelo caminho mais prático: <span class="mk">fazendo</span>.</p>
     <p>Hoje trabalho com marcas bem diferentes entre si, de comunidade de empresários a marca de moda. Muda o canal, <span class="mk">muda o tom</span>. O jeito continua o mesmo: entender o que a marca precisa dizer, virar isso em plano e produzir até ficar bom. Depois, olhar os <span class="mk">números</span>, porque <span class="mk">achismo</span> já tem gente suficiente cuidando.</p>
   </div>
-  <div class="pol" style="left:50cqw;top:8.5cqw;width:19cqw;height:22cqw;transform:rotate(-5deg)"><div class="duo" data-key="polaroid-feira"><span>foto · feira</span></div><i>os crachás das feiras</i></div>
-  <div class="pol" style="left:72cqw;top:15cqw;width:21cqw;height:25cqw;transform:rotate(4deg)"><div class="duo" data-key="polaroid-shooting"><span>foto · shooting</span></div><i>shooting no estacionamento, checkm8</i></div>
-  <div class="pol" style="left:52cqw;top:34cqw;width:17cqw;height:17cqw;transform:rotate(-2deg)"><div class="duo" data-key="polaroid-editando"><span>foto · edição</span></div><i>editando o que alguém gravou</i></div>
+  <div class="pol" style="left:50cqw;top:8.5cqw;width:19cqw;height:22cqw;transform:rotate(-5deg)"><div class="duo" data-key="polaroid-feira"></div><i>os crachás das feiras</i></div>
+  <div class="pol" style="left:72cqw;top:15cqw;width:21cqw;height:25cqw;transform:rotate(4deg)"><div class="duo" data-key="polaroid-shooting"></div><i>shooting no estacionamento, checkm8</i></div>
+  <div class="pol" style="left:52cqw;top:34cqw;width:17cqw;height:17cqw;transform:rotate(-2deg)"><div class="duo" data-key="polaroid-editando"></div><i>editando o que alguém gravou</i></div>
 </div></section>
 
 <section class="slide" id="semana"><div class="stage" data-hd="uma semana minha|semana-tipo">
@@ -534,9 +541,9 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(pointer: fine)').matches;
 const mobile = matchMedia('(max-width: 699px)').matches;
 const arrow = '<svg class="draw" viewBox="0 0 60 34"><path pathLength="1" d="M2 20 C 18 4, 40 4, 56 16 M46 8 L57 16 L47 26"/></svg>';
-const ph = (t, cls = '', key = '') => `<div class="duo ${cls}"${key ? ` data-key="${key}"` : ''}><span>${t}</span></div>`;
+const ph = (t, cls = '', key = '') => `<div class="duo ${cls}"${key ? ` data-key="${key}"` : ''}>${t ? `<span>${t}</span>` : ''}</div>`;
 // mídia com legenda embaixo: pos = posição no desktop, w/h em cqw (a altura vira proporção, pra legenda caber e o celular acompanhar)
-const fig = (t, key, leg, pos, w, h) => `<figure class="fig" style="position:absolute;${pos};width:${w}cqw">${ph(t, '', key).replace('class="duo ', `style="aspect-ratio:${w}/${h}" class="duo `)}<figcaption class="leg">${leg}</figcaption></figure>`;
+const fig = (key, leg, pos, w, h) => `<figure class="fig" style="position:absolute;${pos};width:${w}cqw">${ph('', '', key).replace('class="duo ', `style="aspect-ratio:${w}/${h}" class="duo `)}<figcaption class="leg">${leg}</figcaption></figure>`;
 
 const cases = [
   {id: 'bda', name: 'BDA', meta: 'whatsapp + crm', tag: '[ whatsapp + crm ]',
@@ -545,42 +552,42 @@ const cases = [
    sub: 'a régua de um evento', anns: ['o Indelével sempre fica sabendo primeiro', 'no meu primeiro webinar, 15 dos 16 inscritos apareceram'],
    ui: () => `<div class="screen" style="left:33cqw;top:8.5cqw;width:27cqw;height:42.5cqw"><div class="ph-top"><i></i><div>BDA · comunidade<small>régua do webinar</small></div></div><div class="msgs" id="msgs"></div></div>
      <button class="again" id="again" style="left:33cqw;top:51.6cqw">↻ ver a régua de novo</button>
-     ${fig('fluxo no sellflux · 16:9', 'bda-sellflux', 'cada nível, sua mensagem', 'right:4cqw;top:8.5cqw', 30, 16.9)}
-     ${fig('peça do evento · 9:16', 'bda-peca', 'a parte sem automação', 'right:4cqw;top:27.5cqw', 13, 23)}
-     ${fig('nps · 16:9', 'bda-nps', 'depois do evento', 'right:18.5cqw;top:27.5cqw', 15.5, 10)}
+     ${fig('bda-sellflux', 'cada nível, sua mensagem', 'right:4cqw;top:8.5cqw', 30, 16.9)}
+     ${fig('bda-peca', 'a parte sem automação', 'right:4cqw;top:27.5cqw', 13, 23)}
+     ${fig('bda-nps', 'depois do evento', 'right:18.5cqw;top:27.5cqw', 15.5, 10)}
      <div class="sample">mensagens ilustrativas</div>`},
   {id: 'checkm8', name: 'Checkm8', meta: 'instagram', tag: '[ instagram ]',
    frase: 'Postar roupa é fácil. Fazer alguém querer acompanhar a marca é outro <em>jogo</em>.',
    body: ['Marca de BH entre o streetwear e o luxo despretensioso, com um universo inteiro de xadrez. A Lau cria as peças, e o conteúdo a gente pensa junto: o que vai ao ar, como gravar, que história contar.', 'Da ideia pra frente, é comigo: shooting, gravação, edição, design, legenda e o planejamento da semana inteira de stories e feed. A legenda segue o jeito da marca, com headline em inglês, corpo em português e <span class="mk auto" data-d="1800">zero emoji</span>. E parceria com influenciador sem unboxing forçado.'],
    sub: 'o perfil por dentro', anns: ['story vende, feed constrói', 'a grade é montada antes de qualquer post subir'],
    ui: () => `<div class="screen ig" style="left:33cqw;top:8.5cqw;width:27cqw;height:44cqw;padding:1.6cqw"><div class="ig-top"><b>checkm8____</b><svg class="vf" viewBox="0 0 24 24" role="img" aria-label="verificado"><path fill="#0095F6" d="M12 1.6l2.5 1.8 3.1-.1 1 2.9 2.5 1.9-.9 3 .9 2.9-2.5 1.9-1 2.9-3.1-.1L12 22.4l-2.5-1.8-3.1.1-1-2.9-2.5-1.9.9-2.9-.9-3 2.5-1.9 1-2.9 3.1.1z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7.6 12.3l2.9 2.9 5.9-6"/></svg></div>
-     <div class="ig-h">${ph('perfil', 'av', 'checkm8-perfil')}<div class="ig-st"><span><b>41</b>posts</span><span><b>1.244</b>seguidores</span><span><b>1</b>seguindo</span></div></div>
+     <div class="ig-h">${ph('', 'av', 'checkm8-perfil')}<div class="ig-st"><span><b>41</b>posts</span><span><b>1.244</b>seguidores</span><span><b>1</b>seguindo</span></div></div>
      <div class="ig-bio"><b>CHECKM8®</b><span>PLAY AHEAD.</span><span>Based in Brazil. Everywhere else in mind.</span><a>checkm8.com.br</a></div>
      <div class="hl">${['SPOTTED', '01', '19.10', '01 BTS'].map((t, i) => `<span>${ph('', '', `checkm8-destaque-${i + 1}`)}${t}</span>`).join('')}</div><div class="grid9">${Array.from({length: 9}, (_, i) => `<div class="duo" data-key="checkm8-feed-0${i + 1}" style="transition-delay:${.3 + i * .12}s"></div>`).join('')}</div></div>
-     <figure class="fig sfig" style="position:absolute;right:16.5cqw;top:10cqw;width:11cqw;transform:rotate(-3deg)"><div class="duo st" data-key="checkm8-story-1" style="aspect-ratio:11/19.6"><b>THE FIRST<br>MOVE</b><span>story · 9:16</span></div><figcaption class="leg">hora do embarque</figcaption></figure>
-     <figure class="fig sfig" style="position:absolute;right:4cqw;top:16cqw;width:11cqw;transform:rotate(3deg)"><div class="duo st" data-key="checkm8-story-2" style="aspect-ratio:11/19.6"><b>NEXT<br>MOVE</b><span>story · 9:16</span></div><figcaption class="leg">a noite num rolo</figcaption></figure>`},
+     <figure class="fig sfig" style="position:absolute;right:16.5cqw;top:10cqw;width:11cqw;transform:rotate(-3deg)"><div class="duo st" data-key="checkm8-story-1" style="aspect-ratio:11/19.6"></div><figcaption class="leg">hora do embarque</figcaption></figure>
+     <figure class="fig sfig" style="position:absolute;right:4cqw;top:16cqw;width:11cqw;transform:rotate(3deg)"><div class="duo st tt" data-key="checkm8-story-2" style="aspect-ratio:11/19.6"><b>NEXT<br>MOVE</b></div><figcaption class="leg">a noite num rolo</figcaption></figure>`},
   {id: 'improve', name: 'Improve', meta: 'google ads + editorial', tag: '[ google ads + editorial ]',
    frase: 'De guindaste em São Paulo a etiqueta eletrônica na <em>Alemanha</em>.',
    body: ['Agência que atende indústria no Brasil e na Europa e negócio de bairro em São Paulo. Pego cerca de dez marcas ao mesmo tempo, do planejamento à postagem: linha editorial, roteiro, legenda, edição de vídeo, copy de anúncio e locução com IA. Só não gravo.', 'Na mesma semana escrevo sobre máquina de dobra de aço, queijo de atacado e escova progressiva. O caso que eu mais gosto é o de um cliente industrial alemão cuja campanha não convertia. Refiz a comunicação inteira no tom pragmático que o mercado de lá espera, com os anúncios de Google <span class="mk auto" data-d="1800">em alemão</span>.'],
    sub: 'dez marcas, um teclado', anns: ['15 títulos de até 30 caracteres. em alemão.', 'um dia, cinco tons diferentes'],
    ui: () => `<div class="gcard" style="left:33cqw;top:8.5cqw;width:31cqw"><div class="gsearch">papierlose fertigung</div><div class="gad"><small>Anzeige</small><h4>Papierlose Fertigung | ePaper-Etiketten für Ihre Halle</h4><p>Weniger Suchzeit, weniger Fehler beim Kommissionieren. Jetzt Beratung anfragen.</p><p class="tr">"produção sem papel. menos tempo procurando, menos erro na separação."</p></div></div>
      <div class="sheet" style="left:33cqw;top:34.4cqw;width:59cqw">${[['data', 'rede', 'formato', 'tema'], ['seg 07', 'instagram', 'reels', 'corte de aço em 3 passos'], ['ter 08', 'linkedin', 'estático', 'Kommissionieren ohne Papier'], ['qua 09', 'tiktok', 'vídeo', 'queijo do atacado pro balcão'], ['qui 10', 'google', 'negócios', 'escova progressiva de sexta']].map((r, i) => `<div style="transition-delay:${.4 + i * .35}s">${r.map(c => `<span>${c}</span>`).join('')}</div>`).join('')}</div>
-     ${fig('vídeo editado · 9:16', 'improve-video', 'aço também para o scroll', 'right:4cqw;top:8.5cqw', 13, 23)}
+     ${fig('improve-video', 'aço também para o scroll', 'right:4cqw;top:8.5cqw', 13, 23)}
      <div class="sample">linhas de exemplo</div>`},
   {id: 'presto', name: 'Presto', meta: 'branding', tag: '[ branding ]',
    frase: 'B2B não precisa ter cara de <em>planilha</em>.',
    body: ['Startup de Itaúna que vendia pra indústria e ainda estava montando a própria marca. Peguei o branding pela metade e terminei o que faltava.', 'Daí pra frente, o trabalho foi definir como a marca ia se comportar e fazer ela aparecer: social media inteiro, com arte, copy e vídeo, posicionamento, presença na Feira da Indústria de Itaúna e landing page nova. No fim do ano, a ideia do <span class="mk auto" data-d="1800">gifting</span> pros clientes foi minha, e eu tirei do papel.'],
    sub: 'a marca rolando a página', anns: ['o gifting foi ideia minha', 'a feira, a landing e o feed falando a mesma língua'],
-   ui: () => `<div class="browser" style="left:33cqw;top:8.5cqw;width:32cqw;height:43cqw"><div class="bar"><i></i><i></i><i></i><span></span></div><div class="lp"><h5>B2B não precisa ter cara de planilha.</h5>${ph('hero · 16:9', '', 'presto-hero').replace('class="duo ', 'style="aspect-ratio:16/9" class="duo ')}<div class="sec"><b>branding</b><p>peguei pela metade e terminei o que faltava.</p></div><div class="sec"><b>social media</b><p>arte, copy e vídeo.</p><div class="row3">${[1, 2, 3].map(n => ph('post', '', `presto-post-${n}`)).join('')}</div></div><div class="sec"><b>lgo advisors</b>${ph('lgo advisors', '', 'presto-lgo-advisors').replace('class="duo ', 'style="aspect-ratio:16/9" class="duo ')}</div><div class="sec"><b>gifting de fim de ano</b><p>ideia minha, do conceito à entrega.</p></div></div></div>
-     ${fig('gifting · foto', 'presto-gifting', 'B2B também abre presente', 'right:4cqw;top:8.5cqw', 24, 20)}
-     ${fig('post · 1:1', 'presto-post-4', 'da tela pro estande', 'right:16.5cqw;top:30.5cqw', 11.5, 11.5)}
-     ${fig('post · 1:1', 'presto-post-5', 'bastidor vira conteúdo', 'right:4cqw;top:30.5cqw', 11.5, 11.5)}`},
+   ui: () => `<div class="browser" style="left:33cqw;top:8.5cqw;width:32cqw;height:43cqw"><div class="bar"><i></i><i></i><i></i><span></span></div><div class="lp"><h5>B2B não precisa ter cara de planilha.</h5>${ph('', '', 'presto-hero').replace('class="duo ', 'style="aspect-ratio:16/9" class="duo ')}<div class="sec"><b>branding</b><p>peguei pela metade e terminei o que faltava.</p></div><div class="sec"><b>social media</b><p>arte, copy e vídeo.</p><div class="row3">${[1, 2, 3].map(n => ph('', '', `presto-post-${n}`)).join('')}</div></div><div class="sec"><b>lgo advisors</b>${ph('', '', 'presto-lgo-advisors').replace('class="duo ', 'style="aspect-ratio:16/9" class="duo ')}</div><div class="sec"><b>gifting de fim de ano</b><p>ideia minha, do conceito à entrega.</p></div></div></div>
+     ${fig('presto-gifting', 'B2B também abre presente', 'right:4cqw;top:8.5cqw', 24, 20)}
+     ${fig('presto-post-4', 'da tela pro estande', 'right:16.5cqw;top:30.5cqw', 11.5, 11.5)}
+     ${fig('presto-post-5', 'bastidor vira conteúdo', 'right:4cqw;top:30.5cqw', 11.5, 11.5)}`},
   {id: 'fokus', name: 'Fokus Fit', meta: 'e-commerce', tag: '[ e-commerce ]',
    frase: 'Conteúdo perto o bastante do comercial pra ver virar <em>venda</em>.',
    body: ['E-commerce de equipamentos fitness. O social media era todo meu: ideia de vídeo, referência, gravação, edição, legenda, copy e postagem. Também fazia briefing pra creator, CRM e e-mail marketing.', 'Do outro lado do balcão, acompanhava leads e pedidos e <span class="mk auto" data-d="1800">despachava as vendas</span>. Difícil achar lugar melhor pra ver o que conteúdo vira em venda.'],
    sub: 'do post ao pedido', anns: ['do roteiro ao despacho', 'o mesmo produto no vídeo e no carrinho'],
-   ui: () => `<div class="browser" style="left:33cqw;top:8.5cqw;width:40cqw;height:44cqw"><div class="bar"><i></i><i></i><i></i><span></span></div><div class="prod"><div>${ph('foto do produto', 'big', 'fokus-produto')}<div class="thumbs">${[1, 2, 3].map(n => ph('', '', `fokus-mini-${n}`)).join('')}</div></div><div><div class="line">Medball</div><div class="line" style="width:60%">R$ XXX</div><div class="line" style="width:80%"></div><span class="buy">comprar</span></div><div class="cont"><b>conteúdo desse produto</b><div>${['vende o treino', 'produto trabalhando', 'esse pode pedir o clique'].map((l, n) => `<figure class="fig">${ph('vídeo', 'v', `fokus-video-${n + 1}`)}<figcaption class="leg">${l}</figcaption></figure>`).join('') + [1, 2].map(n => `<figure class="fig fq">${ph('post', 'q', `fokus-post-${n}`)}<figcaption class="leg">a vitrine</figcaption></figure>`).join('')}</div></div></div></div>
-     ${fig('creator · 9:16', 'fokus-creator', 'meu briefing, treino dele', 'right:4cqw;top:8.5cqw', 9, 16).replace('width:9cqw', 'width:15cqw')}`}
+   ui: () => `<div class="browser" style="left:33cqw;top:8.5cqw;width:40cqw;height:44cqw"><div class="bar"><i></i><i></i><i></i><span></span></div><div class="prod"><div>${ph('', 'big', 'fokus-produto')}<div class="thumbs">${[1, 2, 3].map(n => ph('', '', `fokus-mini-${n}`)).join('')}</div></div><div><div class="line">Medball</div><div class="line" style="width:60%">R$ XXX</div><div class="line" style="width:80%"></div><span class="buy">comprar</span></div><div class="cont"><b>conteúdo desse produto</b><div>${['vende o treino', 'produto trabalhando', 'esse pode pedir o clique'].map((l, n) => `<figure class="fig">${ph('', 'v', `fokus-video-${n + 1}`)}<figcaption class="leg">${l}</figcaption></figure>`).join('') + [1, 2].map(n => `<figure class="fig fq">${ph('', 'q', `fokus-post-${n}`)}<figcaption class="leg">a vitrine</figcaption></figure>`).join('')}</div></div></div></div>
+     ${fig('fokus-creator', 'meu briefing, treino dele', 'right:4cqw;top:8.5cqw', 9, 16).replace('width:9cqw', 'width:15cqw')}`}
 ];
 const total = 8 + cases.length * 2;
 
