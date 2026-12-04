@@ -142,7 +142,7 @@ a{color:inherit}
 .hl{display:flex;gap:1.2cqw;margin:1cqw 0 .9cqw}
 .hl span{display:grid;justify-items:center;gap:.4cqw;font:400 max(9px,.75cqw)/1 'JetBrains Mono',monospace;color:#bdbdb8}
 .hl .duo{width:3.6cqw;height:3.6cqw;border-radius:50%;box-shadow:0 0 0 1px #555}
-.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:.3cqw}
+.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:.3cqw;width:20cqw;margin:0 auto}
 .grid9 .duo{aspect-ratio:1;opacity:0;transform:scale(.9);transition:.5s}
 .in .grid9 .duo{opacity:1;transform:none}
 .story{position:absolute;width:11cqw;height:19.6cqw;border-radius:1.2cqw}
@@ -341,7 +341,7 @@ a{color:inherit}
   .hl{gap:12px;margin:16px 0 14px}
   .hl span{font-size:9px;gap:5px}
   .hl .duo{width:52px;height:52px}
-  .grid9{gap:3px}
+  .grid9{gap:3px;width:auto}
   .story{border-radius:14px}
   .stage>.story{transform:none!important}
   .duo span{left:10px;right:10px;bottom:9px}
@@ -556,7 +556,7 @@ const cases = [
    frase: 'Conteúdo perto o bastante do comercial pra ver virar <em>venda</em>.',
    body: ['E-commerce de equipamentos fitness. O social media era todo meu: ideia de vídeo, referência, gravação, edição, legenda, copy e postagem. Também fazia briefing pra creator, CRM e e-mail marketing.', 'Do outro lado do balcão, acompanhava leads e pedidos e <span class="mk">despachava as vendas</span>. Difícil achar lugar melhor pra ver o que conteúdo vira em venda.'],
    sub: 'do post ao pedido', anns: ['do roteiro ao despacho', 'o mesmo produto no vídeo e no carrinho'],
-   ui: () => `<div class="browser" style="left:33cqw;top:8.5cqw;width:40cqw;height:44cqw"><div class="bar"><i></i><i></i><i></i><span></span></div><div class="prod"><div>${ph('foto do produto', 'big', 'fokus-produto')}<div class="thumbs">${[1, 2, 3].map(n => ph('', '', `fokus-mini-${n}`)).join('')}</div></div><div><div class="line">Madball</div><div class="line" style="width:60%">R$ XXX</div><div class="line" style="width:80%"></div><span class="buy">comprar</span></div><div class="cont"><b>conteúdo desse produto</b><div>${[1, 2, 3].map(n => ph('vídeo', 'v', `fokus-video-${n}`)).join('') + [1, 2].map(n => ph('post', 'q', `fokus-post-${n}`)).join('')}</div></div></div></div>
+   ui: () => `<div class="browser" style="left:33cqw;top:8.5cqw;width:40cqw;height:44cqw"><div class="bar"><i></i><i></i><i></i><span></span></div><div class="prod"><div>${ph('foto do produto', 'big', 'fokus-produto')}<div class="thumbs">${[1, 2, 3].map(n => ph('', '', `fokus-mini-${n}`)).join('')}</div></div><div><div class="line">Medball</div><div class="line" style="width:60%">R$ XXX</div><div class="line" style="width:80%"></div><span class="buy">comprar</span></div><div class="cont"><b>conteúdo desse produto</b><div>${[1, 2, 3].map(n => ph('vídeo', 'v', `fokus-video-${n}`)).join('') + [1, 2].map(n => ph('post', 'q', `fokus-post-${n}`)).join('')}</div></div></div></div>
      ${ph('creator · 9:16', '', 'fokus-creator').replace('class="duo ', 'style="position:absolute;right:4cqw;top:8.5cqw;width:15cqw;height:26.6cqw" class="duo ')}`}
 ];
 const total = 8 + cases.length * 2;
