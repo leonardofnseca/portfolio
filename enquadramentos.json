@@ -1,0 +1,267 @@
+{
+  "capa.jpg": {
+    "x": 48.9,
+    "y": 50.5,
+    "zoom": 1
+  },
+  "polaroid-feira.jpg": {
+    "x": 73.4,
+    "y": 41.4,
+    "zoom": 1
+  },
+  "polaroid-shooting.jpg": {
+    "x": 40.9,
+    "y": 60,
+    "zoom": 1
+  },
+  "polaroid-editando.jpg": {
+    "x": 45,
+    "y": 24.9,
+    "zoom": 1
+  },
+  "sumario-bda.jpg": {
+    "x": 49.3,
+    "y": 49.6,
+    "zoom": 1.5
+  },
+  "sumario-checkm8.jpg": {
+    "x": 48.4,
+    "y": 100,
+    "zoom": 1
+  },
+  "sumario-improve.jpg": {
+    "x": 47.9,
+    "y": 44.4,
+    "zoom": 1
+  },
+  "sumario-presto.jpg": {
+    "x": 50,
+    "y": 50,
+    "zoom": 1
+  },
+  "sumario-fokus.jpg": {
+    "x": 50.1,
+    "y": 53.4,
+    "zoom": 1
+  },
+  "bda-sellflux.jpg": {
+    "x": 62,
+    "y": 41.5,
+    "zoom": 1
+  },
+  "bda-peca.jpg": {
+    "x": 23.4,
+    "y": 49,
+    "zoom": 1
+  },
+  "bda-nps.jpg": {
+    "x": 46.5,
+    "y": 0,
+    "zoom": 1
+  },
+  "checkm8-perfil.jpg": {
+    "x": 50,
+    "y": 50,
+    "zoom": 1
+  },
+  "checkm8-destaque-1.jpg": {
+    "x": 50,
+    "y": 50,
+    "zoom": 1
+  },
+  "checkm8-destaque-2.jpg": {
+    "x": 50,
+    "y": 50,
+    "zoom": 1
+  },
+  "checkm8-destaque-3.jpg": {
+    "x": 50,
+    "y": 50,
+    "zoom": 1
+  },
+  "checkm8-destaque-4.jpg": {
+    "x": 50,
+    "y": 50,
+    "zoom": 1
+  },
+  "checkm8-feed-01.jpg": {
+    "x": 50,
+    "y": 50,
+    "zoom": 1
+  },
+  "checkm8-feed-02.jpg": {
+    "x": 50,
+    "y": 50,
+    "zoom": 1
+  },
+  "checkm8-feed-03.jpg": {
+    "x": 50,
+    "y": 50,
+    "zoom": 1
+  },
+  "checkm8-feed-04.jpg": {
+    "x": 50,
+    "y": 50,
+    "zoom": 1
+  },
+  "checkm8-feed-05.jpg": {
+    "x": 50,
+    "y": 50,
+    "zoom": 1
+  },
+  "checkm8-feed-06.jpg": {
+    "x": 50,
+    "y": 50,
+    "zoom": 1
+  },
+  "checkm8-feed-07.jpg": {
+    "x": 50,
+    "y": 50,
+    "zoom": 1
+  },
+  "checkm8-feed-08.jpg": {
+    "x": 50,
+    "y": 50,
+    "zoom": 1
+  },
+  "checkm8-feed-09.jpg": {
+    "x": 50,
+    "y": 50,
+    "zoom": 1
+  },
+  "checkm8-story-1.jpg": {
+    "x": 48.9,
+    "y": 47.1,
+    "zoom": 1
+  },
+  "checkm8-story-2.jpg": {
+    "x": 50,
+    "y": 50,
+    "zoom": 1
+  },
+  "improve-video.mp4": {
+    "x": 57.1,
+    "y": 49.8,
+    "zoom": 1
+  },
+  "presto-hero.jpg": {
+    "x": 50,
+    "y": 50,
+    "zoom": 1
+  },
+  "presto-post-1.jpg": {
+    "x": 50,
+    "y": 50,
+    "zoom": 1
+  },
+  "presto-post-2.jpg": {
+    "x": 50,
+    "y": 50,
+    "zoom": 1
+  },
+  "presto-post-3.jpg": {
+    "x": 49.7,
+    "y": 34.6,
+    "zoom": 1
+  },
+  "presto-lgo-advisors.jpg": {
+    "x": 48.8,
+    "y": 21.3,
+    "zoom": 1
+  },
+  "presto-gifting.jpg": {
+    "x": 38.7,
+    "y": 48.3,
+    "zoom": 1
+  },
+  "presto-post-4.jpg": {
+    "x": 49.7,
+    "y": 67.4,
+    "zoom": 1
+  },
+  "presto-post-5.jpg": {
+    "x": 49.2,
+    "y": 53.8,
+    "zoom": 1
+  },
+  "fokus-produto.jpg": {
+    "x": 62.4,
+    "y": 50.4,
+    "zoom": 1
+  },
+  "fokus-mini-1.jpg": {
+    "x": 50,
+    "y": 50,
+    "zoom": 1
+  },
+  "fokus-mini-2.jpg": {
+    "x": 50,
+    "y": 50,
+    "zoom": 1
+  },
+  "fokus-mini-3.jpg": {
+    "x": 50,
+    "y": 50,
+    "zoom": 1
+  },
+  "fokus-video-1.jpg": {
+    "x": 50,
+    "y": 50,
+    "zoom": 1
+  },
+  "fokus-video-2.jpg": {
+    "x": 50,
+    "y": 50,
+    "zoom": 1
+  },
+  "fokus-video-3.jpg": {
+    "x": 50,
+    "y": 50,
+    "zoom": 1
+  },
+  "fokus-post-1.jpg": {
+    "x": 25.7,
+    "y": 42.4,
+    "zoom": 1
+  },
+  "fokus-post-2.jpg": {
+    "x": 48.9,
+    "y": 66.5,
+    "zoom": 1
+  },
+  "fokus-creator.mp4": {
+    "x": 50,
+    "y": 50,
+    "zoom": 1
+  },
+  "resto-video-1.mp4": {
+    "x": 50,
+    "y": 50,
+    "zoom": 1
+  },
+  "resto-foto-2.jpg": {
+    "x": 50,
+    "y": 50,
+    "zoom": 1
+  },
+  "resto-video-3.mp4": {
+    "x": 50,
+    "y": 50,
+    "zoom": 1
+  },
+  "resto-peca-1.jpg": {
+    "x": 49.7,
+    "y": 42.7,
+    "zoom": 1
+  },
+  "resto-peca-2.jpg": {
+    "x": 20.1,
+    "y": 49,
+    "zoom": 1
+  },
+  "resto-bastidor.jpg": {
+    "x": 49.6,
+    "y": 43,
+    "zoom": 1
+  }
+}

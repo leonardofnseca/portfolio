@@ -5,10 +5,12 @@ O que faz, nesta ordem:
 1. Arruma os nomes: tira prefixos "img/", "img:" e extensões duplicadas
    (fokus-produto.jpg.jpg), põe tudo em minúsculas e move os originais
    para img/originais/.
-2. Imagens (jpg, jpeg, png, heic, webp): aplica o duotone verde e preto,
+2. Imagens (jpg, jpeg, png, heic, webp): a capa e as polaroids levam o
+   duotone verde e preto; as outras ficam na cor original (o site põe uma
+   camada verde leve por cima). Em todas:
    mantém a imagem inteira (lado maior até 2000 px) e comprime
    (até 300 KB nas grandes, até 150 KB nas outras). Saída: img/<nome>.jpg
-3. Vídeos (mov, mp4, m4v): duotone, até 720 px de largura, H.264 sem áudio,
+3. Vídeos (mov, mp4, m4v): cor original, até 720 px de largura, H.264 sem áudio,
    menos de 3 MB. Saída: img/<nome>.mp4 e um poster img/<nome>.jpg
    (se existir uma imagem com o mesmo nome, ela vira o poster).
 4. Se existir enquadramentos.json na pasta do projeto, aplica a posição e
@@ -37,7 +39,10 @@ VID_EXT = {'.mov', '.mp4', '.m4v'}
 BIG = {'capa', 'bda-sellflux', 'presto-hero', 'presto-gifting', 'presto-lgo-advisors', 'fokus-produto',
        'polaroid-feira', 'polaroid-shooting', 'polaroid-editando'}
 GREEN = (126, 217, 87)  # #7ED957
-VERSION = 1  # muda quando o processamento muda, pra refazer tudo
+VERSION = 2  # muda quando o processamento muda, pra refazer tudo
+# só a capa e as polaroids levam o duotone; o resto sai na cor original
+def is_duo(key):
+    return key == 'capa' or key.startswith('polaroid-')
 
 def sha(path):
     h = hashlib.sha1()
@@ -98,6 +103,9 @@ def gather(state):
             d.rmdir()
     return moved
 
+def color(im):
+    return ImageOps.exif_transpose(im).convert('RGB')
+
 def duotone(im):
     im = ImageOps.exif_transpose(im).convert('L')
     lut = [max(0, min(255, round(((v - 128) * 1.15 + 128) * 1.05))) for v in range(256)]
@@ -123,10 +131,10 @@ def run(cmd):
         raise RuntimeError(p.stderr.strip().splitlines()[-1] if p.stderr.strip() else 'ffmpeg falhou')
     return p.stdout
 
-def video(src, dest_mp4, dest_poster, poster_src, budget_kb):
+def video(src, dest_mp4, dest_poster, poster_src, budget_kb, duo):
     dur = float(run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(src)]).strip() or 1)
     mix = 'colorchannelmixer=rr={:.3f}:rg=0:rb=0:gr=0:gg={:.3f}:gb=0:br=0:bg=0:bb={:.3f}'.format(*(c / 255 for c in GREEN))
-    vf = f"scale='min(720,iw)':-2,format=gray,eq=contrast=1.15:brightness=0.02,format=rgb24,{mix},format=yuv420p"
+    vf = f"scale='min(720,iw)':-2,format=gray,eq=contrast=1.15:brightness=0.02,format=rgb24,{mix},format=yuv420p" if duo else "scale='min(720,iw)':-2,format=yuv420p"
     kbps = min(1800, int(2.75 * 8 * 1024 / max(dur, .5)))
     for _ in range(4):
         run(['ffmpeg', '-y', '-v', 'error', '-i', str(src), '-vf', vf, '-an', '-c:v', 'libx264', '-preset', 'slow',
@@ -143,7 +151,7 @@ def video(src, dest_mp4, dest_poster, poster_src, budget_kb):
         im = Image.open(tmp)
         im.load()
         tmp.unlink()
-    size, _ = save_jpg(duotone(im), dest_poster, budget_kb)
+    size, _ = save_jpg((duotone if duo else color)(im), dest_poster, budget_kb)
     return size, dur
 
 def main():
@@ -171,12 +179,12 @@ def main():
                 skipped.append(key)
             elif 'video' in g:
                 mp4, poster = IMG / f'{key}.mp4', IMG / f'{key}.jpg'
-                size, dur = video(g['video'], mp4, poster, g.get('image'), budget)
+                size, dur = video(g['video'], mp4, poster, g.get('image'), budget, is_duo(key))
                 entry = {'type': 'video', 'file': mp4.name, 'poster': poster.name, 'w': size[0], 'h': size[1]}
                 done.append(f'{key}: vídeo {dur:.0f}s, {mp4.stat().st_size // 1024} KB + poster {poster.stat().st_size // 1024} KB')
             else:
                 out = IMG / f'{key}.jpg'
-                size, q = save_jpg(duotone(Image.open(g['image'])), out, budget)
+                size, q = save_jpg((duotone if is_duo(key) else color)(Image.open(g['image'])), out, budget)
                 entry = {'type': 'image', 'file': out.name, 'w': size[0], 'h': size[1]}
                 done.append(f'{key}: {size[0]}x{size[1]}, {out.stat().st_size // 1024} KB')
             entry = {k: v for k, v in entry.items() if k not in ('src', 'out', 'frame')}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfólio Leonardo Fonseca</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE: zine de designer, confiante e levemente irônico
    IDEA: um zine impresso que o autor anotou à mão com marcador verde
@@ -110,6 +110,7 @@ a{color:inherit}
 .ann{position:relative;font-size:2.15cqw;line-height:1.08;padding-right:6cqw}
 .ann svg{position:absolute;right:0;top:0;width:5.5cqw;height:3.2cqw;overflow:visible}
 .ann:nth-child(2){transform:rotate(-2deg)}
+.ann,.cap-ann{font-family:'Caveat',cursive;font-style:normal;font-weight:500;font-size:2.4cqw;line-height:1.1}
 .sample{position:absolute;right:4cqw;bottom:2.4cqw;font:400 max(10px,.85cqw)/1 'JetBrains Mono',monospace;color:var(--mut)}
 .screen{position:absolute;background:#141414;border-radius:2cqw;padding:1.2cqw;color:#ecece9;box-shadow:0 2cqw 4cqw -2cqw rgba(0,0,0,.5);overflow:hidden}
 /* whatsapp */
@@ -173,7 +174,6 @@ a{color:inherit}
 .lp .sec p{font-size:max(11px,1cqw);line-height:1.4}
 .lp .row3{display:grid;grid-template-columns:repeat(3,1fr);gap:.5cqw;margin-top:.8cqw}
 .lp .row3 .duo{aspect-ratio:1}
-.lp .cta{justify-self:start;background:#141414;color:var(--g);font:500 max(11px,1cqw)/1 'JetBrains Mono',monospace;padding:1cqw 1.6cqw;border-radius:99px}
 /* produto */
 .prod{display:grid;grid-template-columns:1fr 1fr;gap:1.2cqw;padding:1.6cqw}
 .prod .big{aspect-ratio:4/3}
@@ -234,6 +234,8 @@ a{color:inherit}
 .duo>img,.duo>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
 .duo.has-img{background:#141414}
 .duo.has-img::after{opacity:.18}
+.duo.has-img.cor::after{background:#7ED957;mix-blend-mode:multiply;opacity:.12}
+.duo.has-img.cor.print::after{opacity:.25}
 .duo.has-img>span{display:none}
 
 /* ===== modo ajuste (?ajustar) ===== */
@@ -316,6 +318,7 @@ a{color:inherit}
   .anns{gap:18px;order:1}
   .ann{font-size:22px;padding-right:0;padding-left:40px}
   .ann svg{left:0;right:auto;top:2px;width:30px;height:22px;transform:rotate(90deg)}
+  .ann,.cap-ann,.serif.note.ann[style],.serif.note.cap-ann[style]{font-size:24px!important;line-height:1.1}
   .stage>.screen,.stage>.gcard,.stage>.sheet,.stage>.browser,.stage>.duo,.stage>.story,.stage>.again,.stage>.sample{order:2}
   .sample{justify-self:end}
   .again{justify-self:start;font-size:12px}
@@ -367,7 +370,6 @@ a{color:inherit}
   .lp .sec b{font-size:11px;margin-bottom:9px}
   .lp .sec p{font-size:13px}
   .lp .row3{gap:6px;margin-top:9px}
-  .lp .cta{font-size:12px;padding:12px 18px}
   .prod{padding:16px;gap:14px}
   .thumbs{gap:6px;margin-top:6px}
   .line{height:16px;line-height:16px;font-size:10px;margin-bottom:9px;padding-left:7px;border-radius:4px}
@@ -548,7 +550,7 @@ const cases = [
    frase: 'B2B não precisa ter cara de <em>planilha</em>.',
    body: ['Startup de Itaúna que vendia pra indústria e ainda estava montando a própria marca. Peguei o branding pela metade e terminei o que faltava.', 'Daí pra frente, o trabalho foi definir como a marca ia se comportar e fazer ela aparecer: social media inteiro, com arte, copy e vídeo, posicionamento, presença na Feira da Indústria de Itaúna e landing page nova. No fim do ano, a ideia do <span class="mk">gifting</span> pros clientes foi minha, e eu tirei do papel.'],
    sub: 'a marca rolando a página', anns: ['o gifting foi ideia minha', 'a feira, a landing e o feed falando a mesma língua'],
-   ui: () => `<div class="browser" style="left:33cqw;top:8.5cqw;width:32cqw;height:43cqw"><div class="bar"><i></i><i></i><i></i><span></span></div><div class="lp"><h5>B2B não precisa ter cara de planilha.</h5>${ph('hero · 16:9', '', 'presto-hero').replace('class="duo ', 'style="aspect-ratio:16/9" class="duo ')}<div class="sec"><b>branding</b><p>peguei pela metade e terminei o que faltava.</p></div><div class="sec"><b>social media</b><p>arte, copy e vídeo.</p><div class="row3">${[1, 2, 3].map(n => ph('post', '', `presto-post-${n}`)).join('')}</div></div><div class="sec"><b>lgo advisors</b>${ph('lgo advisors', '', 'presto-lgo-advisors').replace('class="duo ', 'style="aspect-ratio:16/9" class="duo ')}</div><div class="sec"><b>gifting de fim de ano</b><p>ideia minha, do conceito à entrega.</p></div><span class="cta">ver material</span></div></div>
+   ui: () => `<div class="browser" style="left:33cqw;top:8.5cqw;width:32cqw;height:43cqw"><div class="bar"><i></i><i></i><i></i><span></span></div><div class="lp"><h5>B2B não precisa ter cara de planilha.</h5>${ph('hero · 16:9', '', 'presto-hero').replace('class="duo ', 'style="aspect-ratio:16/9" class="duo ')}<div class="sec"><b>branding</b><p>peguei pela metade e terminei o que faltava.</p></div><div class="sec"><b>social media</b><p>arte, copy e vídeo.</p><div class="row3">${[1, 2, 3].map(n => ph('post', '', `presto-post-${n}`)).join('')}</div></div><div class="sec"><b>lgo advisors</b>${ph('lgo advisors', '', 'presto-lgo-advisors').replace('class="duo ', 'style="aspect-ratio:16/9" class="duo ')}</div><div class="sec"><b>gifting de fim de ano</b><p>ideia minha, do conceito à entrega.</p></div></div></div>
      ${ph('gifting · foto', '', 'presto-gifting').replace('class="duo ', 'style="position:absolute;right:4cqw;top:8.5cqw;width:24cqw;height:20cqw" class="duo ')}
      ${ph('post · 1:1', '', 'presto-post-4').replace('class="duo ', 'style="position:absolute;right:16.5cqw;top:30.5cqw;width:11.5cqw;height:11.5cqw" class="duo ')}
      ${ph('post · 1:1', '', 'presto-post-5').replace('class="duo ', 'style="position:absolute;right:4cqw;top:30.5cqw;width:11.5cqw;height:11.5cqw" class="duo ')}`},
@@ -697,6 +699,7 @@ for (const el of document.querySelectorAll('.stage > [style]')) {
 
 // imagens e vídeos: o script tools/prep-img.py gera img/arquivos.js (window.IMGS) com o que existe na pasta
 const IMGS = window.IMGS || {};
+const PRINTS = ['bda-sellflux', 'bda-nps', 'resto-foto-2'];
 const setFrame = (el, f) => {
   const p = {x: 50, y: 50, zoom: 1, ...(f || {})};
   el.style.objectPosition = `${p.x}% ${p.y}%`;
@@ -729,6 +732,8 @@ for (const sl of document.querySelectorAll('.slide')) {
     setFrame(el, f.frame);
     d.prepend(el);
     d.classList.add('has-img');
+    // capa e polaroids: duotone já no arquivo. O resto: cor original com camada verde leve (mais forte nos prints de ferramenta)
+    if (!(key === 'capa' || key.startsWith('polaroid-'))) d.classList.add('cor', ...(PRINTS.includes(key) ? ['print'] : []));
   });
 }
 
