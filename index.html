@@ -14,7 +14,7 @@
    LAYOUT: páginas 16:9 com encaixe vertical, medidas em cqw pra escalar inteiro */
 :root{color-scheme:light;--paper:#F1F0EC;--ink:#141414;--g:#7ED957;--gd:#4FA82E;--gx:#173404;--mut:#6d6b66}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0}
-html,body{height:100%;background:#E3E1DB;color:var(--ink);overflow:hidden}
+html,body{height:100%;font-variant-emoji:text;background:#E3E1DB;color:var(--ink);overflow:hidden}
 body{font:16px/1.5 'Inter Tight',system-ui,sans-serif}
 a{color:inherit}
 .deck{height:100svh;overflow-y:auto;scroll-snap-type:y mandatory}
@@ -161,8 +161,8 @@ a{color:inherit}
 .in .grid9 .duo{opacity:1;transform:none}
 .story{position:absolute;width:11cqw;height:19.6cqw;border-radius:1.2cqw}
 .st{border-radius:1.2cqw}
-.st.tt::before{content:"";position:absolute;left:0;right:0;top:0;height:42%;z-index:1;pointer-events:none;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,0))}
-.st b{position:absolute;left:1cqw;top:1.4cqw;z-index:2;font:900 1.7cqw/1 'Inter Tight',sans-serif;color:#fff;letter-spacing:-.02em;text-transform:uppercase}
+.st.tt::before{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;z-index:1;pointer-events:none;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.72))}
+.st b{position:absolute;left:1cqw;right:1cqw;bottom:1.2cqw;z-index:2;font:900 1.7cqw/1 'Inter Tight',sans-serif;color:#fff;letter-spacing:-.02em;text-transform:uppercase}
 /* google + planilha */
 .gcard{position:absolute;background:#fff;border-radius:1.4cqw;padding:1.6cqw;box-shadow:0 1.6cqw 3.4cqw -2cqw rgba(0,0,0,.35)}
 .gsearch{border:1px solid #d9d7d1;border-radius:99px;padding:.8cqw 1.4cqw;font-size:max(11px,1.1cqw);color:#333}
@@ -211,6 +211,8 @@ a{color:inherit}
 .lane:hover .track{animation-play-state:paused}
 @keyframes mq{to{transform:translateX(-50%)}}
 .track i{font-style:normal;color:var(--gd);margin:0 .55em}
+.star{display:inline-block;width:.72em;height:.72em;margin:0 .04em;vertical-align:-.01em;overflow:visible}
+.star path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
 .lane.l0 .track{font:900 5cqw/1 'Inter Tight',sans-serif;letter-spacing:-.04em}
 .lane.l1 .track{font:italic 400 5.6cqw/1 'Instrument Serif',serif;letter-spacing:-.01em}
 .lane.l2 .track{font:400 2.6cqw/1 'JetBrains Mono',monospace}
@@ -370,7 +372,7 @@ a{color:inherit}
   .story{border-radius:14px}
   .stage>.story,.stage>.sfig{transform:none!important}
   .st{border-radius:14px}
-  .st b{left:12px;top:16px;font-size:20px}
+  .st b{left:12px;right:12px;bottom:14px;font-size:20px}
   .duo span{left:10px;right:10px;bottom:9px}
   .gcard{border-radius:18px;padding:18px}
   .gsearch{padding:10px 16px;font-size:13px}
@@ -564,7 +566,7 @@ const cases = [
      <div class="ig-h">${ph('', 'av', 'checkm8-perfil')}<div class="ig-st"><span><b>41</b>posts</span><span><b>1.244</b>seguidores</span><span><b>1</b>seguindo</span></div></div>
      <div class="ig-bio"><b>CHECKM8®</b><span>PLAY AHEAD.</span><span>Based in Brazil. Everywhere else in mind.</span><a>checkm8.com.br</a></div>
      <div class="hl">${['SPOTTED', '01', '19.10', '01 BTS'].map((t, i) => `<span>${ph('', '', `checkm8-destaque-${i + 1}`)}${t}</span>`).join('')}</div><div class="grid9">${Array.from({length: 9}, (_, i) => `<div class="duo" data-key="checkm8-feed-0${i + 1}" style="transition-delay:${.3 + i * .12}s"></div>`).join('')}</div></div>
-     <figure class="fig sfig" style="position:absolute;right:16.5cqw;top:10cqw;width:11cqw;transform:rotate(-3deg)"><div class="duo st" data-key="checkm8-story-1" style="aspect-ratio:11/19.6"></div><figcaption class="leg">hora do embarque</figcaption></figure>
+     <figure class="fig sfig" style="position:absolute;right:16.5cqw;top:10cqw;width:11cqw;transform:rotate(-3deg)"><div class="duo st tt" data-key="checkm8-story-1" style="aspect-ratio:11/19.6"><b>THE FIRST<br>MOVE</b></div><figcaption class="leg">hora do embarque</figcaption></figure>
      <figure class="fig sfig" style="position:absolute;right:4cqw;top:16cqw;width:11cqw;transform:rotate(3deg)"><div class="duo st tt" data-key="checkm8-story-2" style="aspect-ratio:11/19.6"><b>NEXT<br>MOVE</b></div><figcaption class="leg">a noite num rolo</figcaption></figure>`},
   {id: 'improve', name: 'Improve', meta: 'google ads + editorial', tag: '[ google ads + editorial ]',
    frase: 'De guindaste em São Paulo a etiqueta eletrônica na <em>Alemanha</em>.',
@@ -728,6 +730,7 @@ for (const el of document.querySelectorAll('.stage > [style]')) {
 }
 
 // imagens e vídeos: o script tools/prep-img.py gera img/arquivos.js (window.IMGS) com o que existe na pasta
+const STAR = '<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3 5.3 18.7"/></svg>';
 const IMGS = window.IMGS || {};
 const PRINTS = ['bda-sellflux', 'bda-nps'];
 // fotos do produto da Fokus: cor original, sem camada
@@ -823,7 +826,9 @@ const esc = t => t.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&g
 marq.innerHTML = LETREIROS.map((l, i) => `<div class="lane l${i}${l.sentido === 'direita' ? ' r' : ''}" role="group" aria-label="${esc(l.rotulo)}: ${esc(l.marcas.join(', '))}"><b aria-hidden="true">${esc(l.rotulo)}</b><div class="track" aria-hidden="true"></div></div>`).join('');
 const fillLanes = () => marq.querySelectorAll('.lane').forEach((ln, i) => {
   const l = LETREIROS[i], tr = ln.querySelector('.track');
-  const set = l.marcas.map(m => `<span>${esc(m)}</span><i>${esc(l.sep)}</i>`).join('');
+  // ✳ vira desenho: no iPhone o caractere aparece como emoji colorido
+  const sep = l.sep === '✳' ? STAR : esc(l.sep);
+  const set = l.marcas.map(m => `<span>${esc(m)}</span><i>${sep}</i>`).join('');
   tr.innerHTML = set;
   tr.style.marginLeft = ln.querySelector('b').offsetWidth + 'px';
   const n = Math.max(1, Math.ceil(ln.clientWidth / (tr.scrollWidth || 1)));
