@@ -1,1 +1,540 @@
-{}
+{
+ "bda-nps": {
+  "type": "image",
+  "file": "bda-nps.jpg",
+  "w": 1928,
+  "h": 1544,
+  "src": "v1:205e664c8e14a148",
+  "out": {
+   "bda-nps.jpg": "0456fbf8250eea4f"
+  }
+ },
+ "bda-peca": {
+  "type": "image",
+  "file": "bda-peca.jpg",
+  "w": 1080,
+  "h": 1350,
+  "src": "v1:3907f6d8469baf96",
+  "out": {
+   "bda-peca.jpg": "886ac67914edaf80"
+  }
+ },
+ "bda-sellflux": {
+  "type": "image",
+  "file": "bda-sellflux.jpg",
+  "w": 2000,
+  "h": 1147,
+  "src": "v1:d75279827fbaafe8",
+  "out": {
+   "bda-sellflux.jpg": "713835a01ee76827"
+  }
+ },
+ "capa": {
+  "type": "image",
+  "file": "capa.jpg",
+  "w": 1269,
+  "h": 1700,
+  "src": "v1:f35c40e37a2585a3",
+  "out": {
+   "capa.jpg": "1124720837014f84"
+  }
+ },
+ "checkm8-destaque-1": {
+  "type": "image",
+  "file": "checkm8-destaque-1.jpg",
+  "w": 150,
+  "h": 150,
+  "src": "v1:30996b6421915a3e",
+  "out": {
+   "checkm8-destaque-1.jpg": "d99562c4ac379a5f"
+  }
+ },
+ "checkm8-destaque-2": {
+  "type": "image",
+  "file": "checkm8-destaque-2.jpg",
+  "w": 150,
+  "h": 150,
+  "src": "v1:b91317c883fc4892",
+  "out": {
+   "checkm8-destaque-2.jpg": "cb8c86505ca8d8cc"
+  }
+ },
+ "checkm8-destaque-3": {
+  "type": "image",
+  "file": "checkm8-destaque-3.jpg",
+  "w": 150,
+  "h": 150,
+  "src": "v1:ea2049827ea12c3e",
+  "out": {
+   "checkm8-destaque-3.jpg": "28bb5f72929cb42d"
+  }
+ },
+ "checkm8-destaque-4": {
+  "type": "image",
+  "file": "checkm8-destaque-4.jpg",
+  "w": 150,
+  "h": 150,
+  "src": "v1:e7715b2ebda92b55",
+  "out": {
+   "checkm8-destaque-4.jpg": "85927aec9aa24594"
+  }
+ },
+ "checkm8-feed-01": {
+  "type": "image",
+  "file": "checkm8-feed-01.jpg",
+  "w": 1500,
+  "h": 2000,
+  "src": "v1:237d12bd8bc7dc49",
+  "out": {
+   "checkm8-feed-01.jpg": "67a8e79ee624276a"
+  }
+ },
+ "checkm8-feed-02": {
+  "type": "image",
+  "file": "checkm8-feed-02.jpg",
+  "w": 957,
+  "h": 1700,
+  "src": "v1:ba45f8094125eecd",
+  "out": {
+   "checkm8-feed-02.jpg": "dedf47654f240e66"
+  }
+ },
+ "checkm8-feed-03": {
+  "type": "image",
+  "file": "checkm8-feed-03.jpg",
+  "w": 1275,
+  "h": 1700,
+  "src": "v1:733edd42dad9bbac",
+  "out": {
+   "checkm8-feed-03.jpg": "57562b9201c6c923"
+  }
+ },
+ "checkm8-feed-04": {
+  "type": "image",
+  "file": "checkm8-feed-04.jpg",
+  "w": 1125,
+  "h": 2000,
+  "src": "v1:8593fe9702a519c0",
+  "out": {
+   "checkm8-feed-04.jpg": "7cbd9fccc894bf1b"
+  }
+ },
+ "checkm8-feed-05": {
+  "type": "image",
+  "file": "checkm8-feed-05.jpg",
+  "w": 1179,
+  "h": 1549,
+  "src": "v1:90561fb152dfebea",
+  "out": {
+   "checkm8-feed-05.jpg": "6ef3bf9e8273cf6c"
+  }
+ },
+ "checkm8-feed-06": {
+  "type": "image",
+  "file": "checkm8-feed-06.jpg",
+  "w": 1125,
+  "h": 2000,
+  "src": "v1:5f71f3481b7200e7",
+  "out": {
+   "checkm8-feed-06.jpg": "f4a0a0667eb485ae"
+  }
+ },
+ "checkm8-feed-07": {
+  "type": "image",
+  "file": "checkm8-feed-07.jpg",
+  "w": 844,
+  "h": 1500,
+  "src": "v1:93d1df28767ddd2c",
+  "out": {
+   "checkm8-feed-07.jpg": "d5bbdbc2b8a0eccf"
+  }
+ },
+ "checkm8-feed-08": {
+  "type": "image",
+  "file": "checkm8-feed-08.jpg",
+  "w": 1500,
+  "h": 2000,
+  "src": "v1:554c9e5d934e8f18",
+  "out": {
+   "checkm8-feed-08.jpg": "b68263d27003958f"
+  }
+ },
+ "checkm8-feed-09": {
+  "type": "image",
+  "file": "checkm8-feed-09.jpg",
+  "w": 1500,
+  "h": 2000,
+  "src": "v1:3c49febb865c05e7",
+  "out": {
+   "checkm8-feed-09.jpg": "e962504b3b3a0613"
+  }
+ },
+ "checkm8-perfil": {
+  "type": "image",
+  "file": "checkm8-perfil.jpg",
+  "w": 692,
+  "h": 692,
+  "src": "v1:2df40c5b88c97a9a",
+  "out": {
+   "checkm8-perfil.jpg": "1bffd7d73ecb36ba"
+  }
+ },
+ "checkm8-story-1": {
+  "type": "image",
+  "file": "checkm8-story-1.jpg",
+  "w": 1080,
+  "h": 1920,
+  "src": "v1:4f9109d543f7e388",
+  "out": {
+   "checkm8-story-1.jpg": "0158702ba6b16b7f"
+  }
+ },
+ "checkm8-story-2": {
+  "type": "image",
+  "file": "checkm8-story-2.jpg",
+  "w": 1080,
+  "h": 1920,
+  "src": "v1:439e35d591dc4ffb",
+  "out": {
+   "checkm8-story-2.jpg": "b0bf7d714a9cce30"
+  }
+ },
+ "fokus-creator": {
+  "type": "video",
+  "file": "fokus-creator.mp4",
+  "poster": "fokus-creator.jpg",
+  "w": 691,
+  "h": 1228,
+  "src": "v1:8fa9f71d8860bbad:b9fae08bf53bea29",
+  "out": {
+   "fokus-creator.mp4": "bcafe972c80adcd5",
+   "fokus-creator.jpg": "901e2e6c43c1d35e"
+  }
+ },
+ "fokus-mini-1": {
+  "type": "image",
+  "file": "fokus-mini-1.jpg",
+  "w": 1200,
+  "h": 1177,
+  "src": "v1:ea726d22986455db",
+  "out": {
+   "fokus-mini-1.jpg": "561b37847d776f75"
+  }
+ },
+ "fokus-mini-2": {
+  "type": "image",
+  "file": "fokus-mini-2.jpg",
+  "w": 1200,
+  "h": 1173,
+  "src": "v1:fbf109ab12d4e873",
+  "out": {
+   "fokus-mini-2.jpg": "4f06fd123acb87fe"
+  }
+ },
+ "fokus-mini-3": {
+  "type": "image",
+  "file": "fokus-mini-3.jpg",
+  "w": 1200,
+  "h": 1171,
+  "src": "v1:7d698948b316fa85",
+  "out": {
+   "fokus-mini-3.jpg": "ec5724d5b8469c09"
+  }
+ },
+ "fokus-post-1": {
+  "type": "image",
+  "file": "fokus-post-1.jpg",
+  "w": 640,
+  "h": 1136,
+  "src": "v1:a2c8f3840ebb36bf",
+  "out": {
+   "fokus-post-1.jpg": "0885318d10816342"
+  }
+ },
+ "fokus-post-2": {
+  "type": "image",
+  "file": "fokus-post-2.jpg",
+  "w": 720,
+  "h": 1280,
+  "src": "v1:63864b5193de2580",
+  "out": {
+   "fokus-post-2.jpg": "d1606131fbe49c4a"
+  }
+ },
+ "fokus-produto": {
+  "type": "image",
+  "file": "fokus-produto.jpg",
+  "w": 1197,
+  "h": 1168,
+  "src": "v1:8202ef6fde5944c1",
+  "out": {
+   "fokus-produto.jpg": "102c76c521ab9f65"
+  }
+ },
+ "fokus-video-1": {
+  "type": "image",
+  "file": "fokus-video-1.jpg",
+  "w": 720,
+  "h": 1280,
+  "src": "v1:86970b49087b534d",
+  "out": {
+   "fokus-video-1.jpg": "191c657b81f1780b"
+  }
+ },
+ "fokus-video-2": {
+  "type": "image",
+  "file": "fokus-video-2.jpg",
+  "w": 828,
+  "h": 1472,
+  "src": "v1:8453fa7389c511df",
+  "out": {
+   "fokus-video-2.jpg": "0a402ea8f03586ae"
+  }
+ },
+ "fokus-video-3": {
+  "type": "image",
+  "file": "fokus-video-3.jpg",
+  "w": 640,
+  "h": 1136,
+  "src": "v1:9fa8b6e822e4e1e2",
+  "out": {
+   "fokus-video-3.jpg": "fd4c89d4d2e97ac0"
+  }
+ },
+ "improve-video": {
+  "type": "video",
+  "file": "improve-video.mp4",
+  "poster": "improve-video.jpg",
+  "w": 720,
+  "h": 1280,
+  "src": "v1:3df5504a2c6d4b73",
+  "out": {
+   "improve-video.mp4": "08c41e7761da314b",
+   "improve-video.jpg": "9e5120a42fd823bd"
+  }
+ },
+ "polaroid-editando": {
+  "type": "image",
+  "file": "polaroid-editando.jpg",
+  "w": 1500,
+  "h": 2000,
+  "src": "v1:7a35432379d4ad3d",
+  "out": {
+   "polaroid-editando.jpg": "62198b56221daabc"
+  }
+ },
+ "polaroid-feira": {
+  "type": "image",
+  "file": "polaroid-feira.jpg",
+  "w": 2000,
+  "h": 1500,
+  "src": "v1:cc39a5539b946d60",
+  "out": {
+   "polaroid-feira.jpg": "6f3426f19908820a"
+  }
+ },
+ "polaroid-shooting": {
+  "type": "image",
+  "file": "polaroid-shooting.jpg",
+  "w": 1170,
+  "h": 1488,
+  "src": "v1:76748a7fcc7497b8",
+  "out": {
+   "polaroid-shooting.jpg": "32bc53248905c9ba"
+  }
+ },
+ "presto-gifting": {
+  "type": "image",
+  "file": "presto-gifting.jpg",
+  "w": 1125,
+  "h": 2000,
+  "src": "v1:d9ac0cef6930b6de",
+  "out": {
+   "presto-gifting.jpg": "ee3cb4f8a44eadf3"
+  }
+ },
+ "presto-hero": {
+  "type": "image",
+  "file": "presto-hero.jpg",
+  "w": 852,
+  "h": 470,
+  "src": "v1:d9bfa7f5cb9dbb8e",
+  "out": {
+   "presto-hero.jpg": "5c11db35554a822e"
+  }
+ },
+ "presto-lgo-advisors": {
+  "type": "image",
+  "file": "presto-lgo-advisors.jpg",
+  "w": 1206,
+  "h": 678,
+  "src": "v1:ec8037dcbe40972f",
+  "out": {
+   "presto-lgo-advisors.jpg": "c00f5b9eaf2ad1d2"
+  }
+ },
+ "presto-post-1": {
+  "type": "image",
+  "file": "presto-post-1.jpg",
+  "w": 1360,
+  "h": 1700,
+  "src": "v1:d5997967e7cd988f",
+  "out": {
+   "presto-post-1.jpg": "fcf842a134bb65e0"
+  }
+ },
+ "presto-post-2": {
+  "type": "image",
+  "file": "presto-post-2.jpg",
+  "w": 1600,
+  "h": 2000,
+  "src": "v1:655cbf3203a76ee8",
+  "out": {
+   "presto-post-2.jpg": "2fa6e69fd87be121"
+  }
+ },
+ "presto-post-3": {
+  "type": "image",
+  "file": "presto-post-3.jpg",
+  "w": 720,
+  "h": 1280,
+  "src": "v1:c7cc33baedebea5c",
+  "out": {
+   "presto-post-3.jpg": "b94c31b291d146bb"
+  }
+ },
+ "presto-post-4": {
+  "type": "image",
+  "file": "presto-post-4.jpg",
+  "w": 640,
+  "h": 1136,
+  "src": "v1:3464637ca081157c",
+  "out": {
+   "presto-post-4.jpg": "39f88e51cb27f40b"
+  }
+ },
+ "presto-post-5": {
+  "type": "image",
+  "file": "presto-post-5.jpg",
+  "w": 640,
+  "h": 1136,
+  "src": "v1:7958203655b86567",
+  "out": {
+   "presto-post-5.jpg": "c66db29c3120dda0"
+  }
+ },
+ "resto-bastidor": {
+  "type": "image",
+  "file": "resto-bastidor.jpg",
+  "w": 912,
+  "h": 1030,
+  "src": "v1:0edc8e80da0edb5e",
+  "out": {
+   "resto-bastidor.jpg": "7955853760167d2b"
+  }
+ },
+ "resto-foto-2": {
+  "type": "image",
+  "file": "resto-foto-2.jpg",
+  "w": 2000,
+  "h": 1120,
+  "src": "v1:15645aa51479955a",
+  "out": {
+   "resto-foto-2.jpg": "1a8af9e2a2f8fa4e"
+  }
+ },
+ "resto-peca-1": {
+  "type": "image",
+  "file": "resto-peca-1.jpg",
+  "w": 1125,
+  "h": 2000,
+  "src": "v1:18b4416291f86ed4",
+  "out": {
+   "resto-peca-1.jpg": "4805b997072e7177"
+  }
+ },
+ "resto-peca-2": {
+  "type": "image",
+  "file": "resto-peca-2.jpg",
+  "w": 2000,
+  "h": 1125,
+  "src": "v1:af87153962e8f8a6",
+  "out": {
+   "resto-peca-2.jpg": "72197fbf420a3369"
+  }
+ },
+ "resto-video-1": {
+  "type": "video",
+  "file": "resto-video-1.mp4",
+  "poster": "resto-video-1.jpg",
+  "w": 720,
+  "h": 1280,
+  "src": "v1:c1ce119acd4d1a29",
+  "out": {
+   "resto-video-1.mp4": "305eeff675a7f7a7",
+   "resto-video-1.jpg": "67c2b7b6778e598a"
+  }
+ },
+ "resto-video-3": {
+  "type": "video",
+  "file": "resto-video-3.mp4",
+  "poster": "resto-video-3.jpg",
+  "w": 720,
+  "h": 1280,
+  "src": "v1:1ff7f86e3c7c511b",
+  "out": {
+   "resto-video-3.mp4": "ad4625c1396dd768",
+   "resto-video-3.jpg": "06c4b88827ca5914"
+  }
+ },
+ "sumario-bda": {
+  "type": "image",
+  "file": "sumario-bda.jpg",
+  "w": 956,
+  "h": 1700,
+  "src": "v1:0b852a2c9631a63f",
+  "out": {
+   "sumario-bda.jpg": "6ff6e5d604a74551"
+  }
+ },
+ "sumario-checkm8": {
+  "type": "image",
+  "file": "sumario-checkm8.jpg",
+  "w": 2000,
+  "h": 1125,
+  "src": "v1:0994951338f273a1",
+  "out": {
+   "sumario-checkm8.jpg": "19f623108f807c45"
+  }
+ },
+ "sumario-fokus": {
+  "type": "image",
+  "file": "sumario-fokus.jpg",
+  "w": 1275,
+  "h": 1700,
+  "src": "v1:7f2f3f80ce318f32",
+  "out": {
+   "sumario-fokus.jpg": "c88bcbc5f07810d0"
+  }
+ },
+ "sumario-improve": {
+  "type": "image",
+  "file": "sumario-improve.jpg",
+  "w": 956,
+  "h": 1700,
+  "src": "v1:5b341af462218aa6",
+  "out": {
+   "sumario-improve.jpg": "03a26fcdea0fc6d8"
+  }
+ },
+ "sumario-presto": {
+  "type": "image",
+  "file": "sumario-presto.jpg",
+  "w": 1125,
+  "h": 2000,
+  "src": "v1:41ad527ce3ceda40",
+  "out": {
+   "sumario-presto.jpg": "efcd9ce363679523"
+  }
+ }
+}
