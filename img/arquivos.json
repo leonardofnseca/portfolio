@@ -4,7 +4,7 @@
   "file": "bda-nps.jpg",
   "w": 1928,
   "h": 1544,
-  "src": "v2:205e664c8e14a148",
+  "src": "v3:205e664c8e14a148",
   "out": {
    "bda-nps.jpg": "2668b67723227643"
   },
@@ -17,15 +17,15 @@
  "bda-peca": {
   "type": "image",
   "file": "bda-peca.jpg",
-  "w": 1080,
-  "h": 1350,
-  "src": "v2:3907f6d8469baf96",
+  "w": 956,
+  "h": 1700,
+  "src": "v3:5410ea2b76e41168",
   "out": {
-   "bda-peca.jpg": "718098961f8910c6"
+   "bda-peca.jpg": "5dc4d72032a903cd"
   },
   "frame": {
-   "x": 23.4,
-   "y": 49.0,
+   "x": 50.0,
+   "y": 55.0,
    "zoom": 1.0
   }
  },
@@ -34,7 +34,7 @@
   "file": "bda-sellflux.jpg",
   "w": 2000,
   "h": 1147,
-  "src": "v2:d75279827fbaafe8",
+  "src": "v3:d75279827fbaafe8",
   "out": {
    "bda-sellflux.jpg": "0f562c34538ddac7"
   },
@@ -49,7 +49,7 @@
   "file": "capa.jpg",
   "w": 1269,
   "h": 1700,
-  "src": "v2:f35c40e37a2585a3",
+  "src": "v3:f35c40e37a2585a3",
   "out": {
    "capa.jpg": "1124720837014f84"
   },
@@ -64,7 +64,7 @@
   "file": "checkm8-destaque-1.jpg",
   "w": 150,
   "h": 150,
-  "src": "v2:30996b6421915a3e",
+  "src": "v3:30996b6421915a3e",
   "out": {
    "checkm8-destaque-1.jpg": "145c7982dc7ce6fa"
   },
@@ -79,7 +79,7 @@
   "file": "checkm8-destaque-2.jpg",
   "w": 150,
   "h": 150,
-  "src": "v2:b91317c883fc4892",
+  "src": "v3:b91317c883fc4892",
   "out": {
    "checkm8-destaque-2.jpg": "f341c4ed15ff41e4"
   },
@@ -94,7 +94,7 @@
   "file": "checkm8-destaque-3.jpg",
   "w": 150,
   "h": 150,
-  "src": "v2:ea2049827ea12c3e",
+  "src": "v3:ea2049827ea12c3e",
   "out": {
    "checkm8-destaque-3.jpg": "60ca921048541e92"
   },
@@ -109,7 +109,7 @@
   "file": "checkm8-destaque-4.jpg",
   "w": 150,
   "h": 150,
-  "src": "v2:e7715b2ebda92b55",
+  "src": "v3:e7715b2ebda92b55",
   "out": {
    "checkm8-destaque-4.jpg": "f6a3f993936d2a33"
   },
@@ -124,7 +124,7 @@
   "file": "checkm8-feed-01.jpg",
   "w": 1500,
   "h": 2000,
-  "src": "v2:237d12bd8bc7dc49",
+  "src": "v3:237d12bd8bc7dc49",
   "out": {
    "checkm8-feed-01.jpg": "9a2740756b0b35f8"
   },
@@ -139,7 +139,7 @@
   "file": "checkm8-feed-02.jpg",
   "w": 814,
   "h": 1445,
-  "src": "v2:ba45f8094125eecd",
+  "src": "v3:ba45f8094125eecd",
   "out": {
    "checkm8-feed-02.jpg": "9ebe939348cc171b"
   },
@@ -154,7 +154,7 @@
   "file": "checkm8-feed-03.jpg",
   "w": 921,
   "h": 1228,
-  "src": "v2:733edd42dad9bbac",
+  "src": "v3:733edd42dad9bbac",
   "out": {
    "checkm8-feed-03.jpg": "13ce2b5a16873264"
   },
@@ -169,7 +169,7 @@
   "file": "checkm8-feed-04.jpg",
   "w": 1125,
   "h": 2000,
-  "src": "v2:8593fe9702a519c0",
+  "src": "v3:8593fe9702a519c0",
   "out": {
    "checkm8-feed-04.jpg": "4205ae25209b71b6"
   },
@@ -184,7 +184,7 @@
   "file": "checkm8-feed-05.jpg",
   "w": 1179,
   "h": 1549,
-  "src": "v2:90561fb152dfebea",
+  "src": "v3:90561fb152dfebea",
   "out": {
    "checkm8-feed-05.jpg": "253ddb483f8de5cc"
   },
@@ -199,7 +199,7 @@
   "file": "checkm8-feed-06.jpg",
   "w": 1125,
   "h": 2000,
-  "src": "v2:5f71f3481b7200e7",
+  "src": "v3:5f71f3481b7200e7",
   "out": {
    "checkm8-feed-06.jpg": "79cda029f23391b3"
   },
@@ -214,7 +214,7 @@
   "file": "checkm8-feed-07.jpg",
   "w": 844,
   "h": 1500,
-  "src": "v2:93d1df28767ddd2c",
+  "src": "v3:93d1df28767ddd2c",
   "out": {
    "checkm8-feed-07.jpg": "e2195e19ea0b0bb1"
   },
@@ -229,7 +229,7 @@
   "file": "checkm8-feed-08.jpg",
   "w": 1500,
   "h": 2000,
-  "src": "v2:554c9e5d934e8f18",
+  "src": "v3:554c9e5d934e8f18",
   "out": {
    "checkm8-feed-08.jpg": "de42a38363434100"
   },
@@ -244,7 +244,7 @@
   "file": "checkm8-feed-09.jpg",
   "w": 1275,
   "h": 1700,
-  "src": "v2:3c49febb865c05e7",
+  "src": "v3:3c49febb865c05e7",
   "out": {
    "checkm8-feed-09.jpg": "1932b1ffdfb00cf1"
   },
@@ -259,7 +259,7 @@
   "file": "checkm8-perfil.jpg",
   "w": 692,
   "h": 692,
-  "src": "v2:2df40c5b88c97a9a",
+  "src": "v3:2df40c5b88c97a9a",
   "out": {
    "checkm8-perfil.jpg": "cac4476ff080b89c"
   },
@@ -274,7 +274,7 @@
   "file": "checkm8-story-1.jpg",
   "w": 1080,
   "h": 1920,
-  "src": "v2:4f9109d543f7e388",
+  "src": "v3:4f9109d543f7e388",
   "out": {
    "checkm8-story-1.jpg": "fb93942771ec4be3"
   },
@@ -289,7 +289,7 @@
   "file": "checkm8-story-2.jpg",
   "w": 918,
   "h": 1632,
-  "src": "v2:439e35d591dc4ffb",
+  "src": "v3:439e35d591dc4ffb",
   "out": {
    "checkm8-story-2.jpg": "78a2b11f87fb8484"
   },
@@ -305,9 +305,9 @@
   "poster": "fokus-creator.jpg",
   "w": 691,
   "h": 1228,
-  "src": "v2:8fa9f71d8860bbad:b9fae08bf53bea29",
+  "src": "v3:8fa9f71d8860bbad:b9fae08bf53bea29",
   "out": {
-   "fokus-creator.mp4": "2100a7eccef53c12",
+   "fokus-creator.mp4": "74154314263baa5e",
    "fokus-creator.jpg": "7230ea21e4461ca1"
   },
   "frame": {
@@ -321,7 +321,7 @@
   "file": "fokus-mini-1.jpg",
   "w": 1200,
   "h": 1177,
-  "src": "v2:ea726d22986455db",
+  "src": "v3:ea726d22986455db",
   "out": {
    "fokus-mini-1.jpg": "f546f0c75c01a1d5"
   },
@@ -336,7 +336,7 @@
   "file": "fokus-mini-2.jpg",
   "w": 1200,
   "h": 1173,
-  "src": "v2:fbf109ab12d4e873",
+  "src": "v3:fbf109ab12d4e873",
   "out": {
    "fokus-mini-2.jpg": "8a12855644a62fc4"
   },
@@ -351,7 +351,7 @@
   "file": "fokus-mini-3.jpg",
   "w": 1200,
   "h": 1171,
-  "src": "v2:7d698948b316fa85",
+  "src": "v3:7d698948b316fa85",
   "out": {
    "fokus-mini-3.jpg": "c8b4d6607aa3c6c4"
   },
@@ -366,7 +366,7 @@
   "file": "fokus-post-1.jpg",
   "w": 640,
   "h": 1136,
-  "src": "v2:a2c8f3840ebb36bf",
+  "src": "v3:a2c8f3840ebb36bf",
   "out": {
    "fokus-post-1.jpg": "4cb0eb1d26850663"
   },
@@ -381,7 +381,7 @@
   "file": "fokus-post-2.jpg",
   "w": 720,
   "h": 1280,
-  "src": "v2:63864b5193de2580",
+  "src": "v3:63864b5193de2580",
   "out": {
    "fokus-post-2.jpg": "a39dce8752ffbd7f"
   },
@@ -396,7 +396,7 @@
   "file": "fokus-produto.jpg",
   "w": 1197,
   "h": 1168,
-  "src": "v2:8202ef6fde5944c1",
+  "src": "v3:8202ef6fde5944c1",
   "out": {
    "fokus-produto.jpg": "b9fc6182cc220b60"
   },
@@ -411,7 +411,7 @@
   "file": "fokus-video-1.jpg",
   "w": 720,
   "h": 1280,
-  "src": "v2:86970b49087b534d",
+  "src": "v3:86970b49087b534d",
   "out": {
    "fokus-video-1.jpg": "a0142073f2836f9b"
   },
@@ -426,7 +426,7 @@
   "file": "fokus-video-2.jpg",
   "w": 828,
   "h": 1472,
-  "src": "v2:8453fa7389c511df",
+  "src": "v3:8453fa7389c511df",
   "out": {
    "fokus-video-2.jpg": "3265560a62813a04"
   },
@@ -441,7 +441,7 @@
   "file": "fokus-video-3.jpg",
   "w": 640,
   "h": 1136,
-  "src": "v2:9fa8b6e822e4e1e2",
+  "src": "v3:9fa8b6e822e4e1e2",
   "out": {
    "fokus-video-3.jpg": "ee643b39ea68fe6c"
   },
@@ -457,9 +457,9 @@
   "poster": "improve-video.jpg",
   "w": 720,
   "h": 1280,
-  "src": "v2:3df5504a2c6d4b73",
+  "src": "v3:3df5504a2c6d4b73",
   "out": {
-   "improve-video.mp4": "16ce57d6c122cb6f",
+   "improve-video.mp4": "6ca1c75671ff9ef0",
    "improve-video.jpg": "d0924926e741c154"
   },
   "frame": {
@@ -473,7 +473,7 @@
   "file": "polaroid-editando.jpg",
   "w": 1500,
   "h": 2000,
-  "src": "v2:7a35432379d4ad3d",
+  "src": "v3:7a35432379d4ad3d",
   "out": {
    "polaroid-editando.jpg": "62198b56221daabc"
   },
@@ -488,7 +488,7 @@
   "file": "polaroid-feira.jpg",
   "w": 2000,
   "h": 1500,
-  "src": "v2:cc39a5539b946d60",
+  "src": "v3:cc39a5539b946d60",
   "out": {
    "polaroid-feira.jpg": "6f3426f19908820a"
   },
@@ -503,7 +503,7 @@
   "file": "polaroid-shooting.jpg",
   "w": 1170,
   "h": 1488,
-  "src": "v2:76748a7fcc7497b8",
+  "src": "v3:76748a7fcc7497b8",
   "out": {
    "polaroid-shooting.jpg": "32bc53248905c9ba"
   },
@@ -518,7 +518,7 @@
   "file": "presto-gifting.jpg",
   "w": 1125,
   "h": 2000,
-  "src": "v2:d9ac0cef6930b6de",
+  "src": "v3:d9ac0cef6930b6de",
   "out": {
    "presto-gifting.jpg": "f185564614511f56"
   },
@@ -533,7 +533,7 @@
   "file": "presto-hero.jpg",
   "w": 852,
   "h": 470,
-  "src": "v2:d9bfa7f5cb9dbb8e",
+  "src": "v3:d9bfa7f5cb9dbb8e",
   "out": {
    "presto-hero.jpg": "3b4c6c680f2eb794"
   },
@@ -548,7 +548,7 @@
   "file": "presto-lgo-advisors.jpg",
   "w": 1206,
   "h": 678,
-  "src": "v2:ec8037dcbe40972f",
+  "src": "v3:ec8037dcbe40972f",
   "out": {
    "presto-lgo-advisors.jpg": "26c37198758f81d3"
   },
@@ -563,7 +563,7 @@
   "file": "presto-post-1.jpg",
   "w": 1360,
   "h": 1700,
-  "src": "v2:d5997967e7cd988f",
+  "src": "v3:d5997967e7cd988f",
   "out": {
    "presto-post-1.jpg": "0dd15dd13f7b5830"
   },
@@ -578,7 +578,7 @@
   "file": "presto-post-2.jpg",
   "w": 1600,
   "h": 2000,
-  "src": "v2:655cbf3203a76ee8",
+  "src": "v3:655cbf3203a76ee8",
   "out": {
    "presto-post-2.jpg": "490550514d191534"
   },
@@ -593,7 +593,7 @@
   "file": "presto-post-3.jpg",
   "w": 720,
   "h": 1280,
-  "src": "v2:c7cc33baedebea5c",
+  "src": "v3:c7cc33baedebea5c",
   "out": {
    "presto-post-3.jpg": "d91dc1dda6450049"
   },
@@ -608,7 +608,7 @@
   "file": "presto-post-4.jpg",
   "w": 640,
   "h": 1136,
-  "src": "v2:3464637ca081157c",
+  "src": "v3:3464637ca081157c",
   "out": {
    "presto-post-4.jpg": "cd413fb27344c572"
   },
@@ -623,7 +623,7 @@
   "file": "presto-post-5.jpg",
   "w": 640,
   "h": 1136,
-  "src": "v2:7958203655b86567",
+  "src": "v3:7958203655b86567",
   "out": {
    "presto-post-5.jpg": "7fd1c1f3b64a8397"
   },
@@ -638,9 +638,9 @@
   "file": "resto-bastidor.jpg",
   "w": 912,
   "h": 1030,
-  "src": "v2:0edc8e80da0edb5e",
+  "src": "v3:0edc8e80da0edb5e",
   "out": {
-   "resto-bastidor.jpg": "3cbe67a2007f91a7"
+   "resto-bastidor.jpg": "7955853760167d2b"
   },
   "frame": {
    "x": 49.6,
@@ -653,9 +653,9 @@
   "file": "resto-foto-2.jpg",
   "w": 2000,
   "h": 1120,
-  "src": "v2:15645aa51479955a",
+  "src": "v3:15645aa51479955a",
   "out": {
-   "resto-foto-2.jpg": "3f8bcc6f6839d88d"
+   "resto-foto-2.jpg": "1a8af9e2a2f8fa4e"
   },
   "frame": {
    "x": 50.0,
@@ -668,9 +668,9 @@
   "file": "resto-peca-1.jpg",
   "w": 1125,
   "h": 2000,
-  "src": "v2:18b4416291f86ed4",
+  "src": "v3:18b4416291f86ed4",
   "out": {
-   "resto-peca-1.jpg": "6b9b3a15bb5e9bd1"
+   "resto-peca-1.jpg": "4805b997072e7177"
   },
   "frame": {
    "x": 49.7,
@@ -683,9 +683,9 @@
   "file": "resto-peca-2.jpg",
   "w": 2000,
   "h": 1125,
-  "src": "v2:af87153962e8f8a6",
+  "src": "v3:af87153962e8f8a6",
   "out": {
-   "resto-peca-2.jpg": "c23ca9e0ea7fc194"
+   "resto-peca-2.jpg": "72197fbf420a3369"
   },
   "frame": {
    "x": 20.1,
@@ -699,10 +699,10 @@
   "poster": "resto-video-1.jpg",
   "w": 720,
   "h": 1280,
-  "src": "v2:c1ce119acd4d1a29",
+  "src": "v3:c1ce119acd4d1a29",
   "out": {
-   "resto-video-1.mp4": "b24b2f7f718f3159",
-   "resto-video-1.jpg": "ef7af675371b6f34"
+   "resto-video-1.mp4": "547f89886311624e",
+   "resto-video-1.jpg": "67c2b7b6778e598a"
   },
   "frame": {
    "x": 50.0,
@@ -716,10 +716,10 @@
   "poster": "resto-video-3.jpg",
   "w": 720,
   "h": 1280,
-  "src": "v2:1ff7f86e3c7c511b",
+  "src": "v3:1ff7f86e3c7c511b",
   "out": {
-   "resto-video-3.mp4": "7484e6e4ae7b041c",
-   "resto-video-3.jpg": "c9c723a1ed66e7b1"
+   "resto-video-3.mp4": "77d8a9ec7fb0c45b",
+   "resto-video-3.jpg": "06c4b88827ca5914"
   },
   "frame": {
    "x": 50.0,
@@ -732,9 +732,9 @@
   "file": "sumario-bda.jpg",
   "w": 956,
   "h": 1700,
-  "src": "v2:0b852a2c9631a63f",
+  "src": "v3:0b852a2c9631a63f",
   "out": {
-   "sumario-bda.jpg": "1aea857924271b4a"
+   "sumario-bda.jpg": "6ff6e5d604a74551"
   },
   "frame": {
    "x": 49.3,
@@ -747,9 +747,9 @@
   "file": "sumario-checkm8.jpg",
   "w": 2000,
   "h": 1125,
-  "src": "v2:0994951338f273a1",
+  "src": "v3:0994951338f273a1",
   "out": {
-   "sumario-checkm8.jpg": "bc0c31d8bf308c9a"
+   "sumario-checkm8.jpg": "19f623108f807c45"
   },
   "frame": {
    "x": 48.4,
@@ -760,11 +760,11 @@
  "sumario-fokus": {
   "type": "image",
   "file": "sumario-fokus.jpg",
-  "w": 1084,
-  "h": 1445,
-  "src": "v2:7f2f3f80ce318f32",
+  "w": 1275,
+  "h": 1700,
+  "src": "v3:7f2f3f80ce318f32",
   "out": {
-   "sumario-fokus.jpg": "5cebc415a58dda8e"
+   "sumario-fokus.jpg": "c88bcbc5f07810d0"
   },
   "frame": {
    "x": 50.1,
@@ -777,9 +777,9 @@
   "file": "sumario-improve.jpg",
   "w": 956,
   "h": 1700,
-  "src": "v2:5b341af462218aa6",
+  "src": "v3:5b341af462218aa6",
   "out": {
-   "sumario-improve.jpg": "9db8ed781556070f"
+   "sumario-improve.jpg": "03a26fcdea0fc6d8"
   },
   "frame": {
    "x": 47.9,
@@ -792,9 +792,9 @@
   "file": "sumario-presto.jpg",
   "w": 1125,
   "h": 2000,
-  "src": "v2:41ad527ce3ceda40",
+  "src": "v3:41ad527ce3ceda40",
   "out": {
-   "sumario-presto.jpg": "ad1c9dba6a6d4920"
+   "sumario-presto.jpg": "efcd9ce363679523"
   },
   "frame": {
    "x": 50.0,

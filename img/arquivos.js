@@ -14,11 +14,11 @@ window.IMGS = {
  "bda-peca": {
   "type": "image",
   "file": "bda-peca.jpg",
-  "w": 1080,
-  "h": 1350,
+  "w": 956,
+  "h": 1700,
   "frame": {
-   "x": 23.4,
-   "y": 49.0,
+   "x": 50.0,
+   "y": 55.0,
    "zoom": 1.0
   }
  },
@@ -557,8 +557,8 @@ window.IMGS = {
  "sumario-fokus": {
   "type": "image",
   "file": "sumario-fokus.jpg",
-  "w": 1084,
-  "h": 1445,
+  "w": 1275,
+  "h": 1700,
   "frame": {
    "x": 50.1,
    "y": 53.4,

@@ -5,8 +5,8 @@ O que faz, nesta ordem:
 1. Arruma os nomes: tira prefixos "img/", "img:" e extensões duplicadas
    (fokus-produto.jpg.jpg), põe tudo em minúsculas e move os originais
    para img/originais/.
-2. Imagens (jpg, jpeg, png, heic, webp): a capa e as polaroids levam o
-   duotone verde e preto; as outras ficam na cor original (o site põe uma
+2. Imagens (jpg, jpeg, png, heic, webp): capa, polaroids, miniaturas dos
+   cases e a página "o resto" levam o duotone verde e preto; as outras ficam na cor original (o site põe uma
    camada verde leve por cima). Em todas:
    mantém a imagem inteira (lado maior até 2000 px) e comprime
    (até 300 KB nas grandes, até 150 KB nas outras). Saída: img/<nome>.jpg
@@ -39,10 +39,10 @@ VID_EXT = {'.mov', '.mp4', '.m4v'}
 BIG = {'capa', 'bda-sellflux', 'presto-hero', 'presto-gifting', 'presto-lgo-advisors', 'fokus-produto',
        'polaroid-feira', 'polaroid-shooting', 'polaroid-editando'}
 GREEN = (126, 217, 87)  # #7ED957
-VERSION = 2  # muda quando o processamento muda, pra refazer tudo
-# só a capa e as polaroids levam o duotone; o resto sai na cor original
+VERSION = 3  # muda quando o processamento muda, pra refazer tudo
+# duotone: capa, polaroids, miniaturas dos cases e a página "o resto"; o resto sai na cor original
 def is_duo(key):
-    return key == 'capa' or key.startswith('polaroid-')
+    return key == 'capa' or key.split('-')[0] in ('polaroid', 'sumario', 'resto')
 
 def sha(path):
     h = hashlib.sha1()
