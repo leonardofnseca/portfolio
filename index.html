@@ -550,9 +550,9 @@ const ph = (t, cls = '', key = '') => `<div class="duo ${cls}"${key ? ` data-key
 const fig = (key, leg, pos, w, h) => `<figure class="fig" style="position:absolute;${pos};width:${w}cqw">${ph('', '', key).replace('class="duo ', `style="aspect-ratio:${w}/${h}" class="duo `)}<figcaption class="leg">${leg}</figcaption></figure>`;
 
 const cases = [
-  {id: 'bda', name: 'BDA', meta: 'whatsapp + crm', tag: '[ whatsapp + crm ]',
+  {id: 'bda', name: 'BDA', meta: 'comunicação + crm', tag: '[ comunicação + crm ]',
    frase: 'Toda semana tem evento. A parte difícil é decidir quem fica <em>sabendo</em>.',
-   body: ['Comunidade de empresários com três níveis de membro e evento quase toda semana. Cada nível tem direito a uma coisa, e mensagem errada no WhatsApp errado vira problema rápido.', 'Escrevo tudo que sai no WhatsApp e no e-mail, na voz do fundador, e organizei o CRM pra cada um receber só o que é seu: <span class="mk auto" data-d="1800">Indelével</span> primeiro, quem já comprou fica em paz e palestrante não vira lead. No meio disso, cuido da estratégia do Instagram e de um projeto de IA que o time inteiro usa.'],
+   body: ['Comunidade de empresários com três níveis de membro e um clube do livro por assinatura. Cada nível tem direito a uma coisa, e mensagem errada no WhatsApp errado vira problema rápido.', 'Lidero a comunicação da BDA, do WhatsApp ao Instagram. Quem assina é o fundador, <span class="mk auto" data-d="1800">quem escreve sou eu</span>. Organizei o CRM pra cada um receber só o que é seu e montei um projeto de IA que o time usa. O clube do livro também passa pela minha mão, da escolha dos autores com o fundador à campanha que traz gente nova.'],
    sub: 'a régua de um evento', anns: ['o Indelével sempre fica sabendo primeiro', 'no meu primeiro webinar, 15 dos 16 inscritos apareceram'],
    ui: () => `<div class="screen" style="left:33cqw;top:8.5cqw;width:27cqw;height:42.5cqw"><div class="ph-top"><i></i><div>BDA · comunidade<small>régua do webinar</small></div></div><div class="msgs" id="msgs"></div></div>
      <button class="again" id="again" style="left:33cqw;top:51.6cqw">↻ ver a régua de novo</button>
@@ -572,7 +572,7 @@ const cases = [
      <figure class="fig sfig" style="position:absolute;right:4cqw;top:16cqw;width:11cqw;transform:rotate(3deg)"><div class="duo st tt" data-key="checkm8-story-2" style="aspect-ratio:11/19.6"><b>NEXT<br>MOVE</b></div><figcaption class="leg">a noite num rolo</figcaption></figure>`},
   {id: 'improve', name: 'Improve', meta: 'google ads + editorial', tag: '[ google ads + editorial ]',
    frase: 'De guindaste em São Paulo a etiqueta eletrônica na <em>Alemanha</em>.',
-   body: ['Agência que atende indústria no Brasil e na Europa e negócio de bairro em São Paulo. Pego cerca de dez marcas ao mesmo tempo, do planejamento à postagem: linha editorial, roteiro, legenda, edição de vídeo, copy de anúncio e locução com IA. Só não gravo.', 'Na mesma semana escrevo sobre máquina de dobra de aço, queijo de atacado e escova progressiva. O caso que eu mais gosto é o de um cliente industrial alemão cuja campanha não convertia. Refiz a comunicação inteira no tom pragmático que o mercado de lá espera, com os anúncios de Google <span class="mk auto" data-d="1800">em alemão</span>.'],
+   body: ['Agência que atende indústria no Brasil e na Europa e negócio de bairro em São Paulo. Pego cerca de dez marcas ao mesmo tempo, do planejamento à postagem: linha editorial, roteiro, legenda, edição de vídeo, copy de anúncio e locução com IA. Só não gravo.', 'Na mesma semana escrevo sobre máquina de dobra de aço, queijo de atacado e escova progressiva. O caso que eu mais gosto é o de um cliente industrial alemão cuja campanha não convertia. Refiz a comunicação inteira no tom pragmático que o mercado de lá espera, com os anúncios no Google Ads <span class="mk auto" data-d="1800">em alemão</span>.'],
    sub: 'dez marcas, um teclado', anns: ['15 títulos de até 30 caracteres. em alemão.', 'um dia, cinco tons diferentes'],
    ui: () => `<div class="gcard" style="left:33cqw;top:8.5cqw;width:31cqw"><div class="gsearch">papierlose fertigung</div><div class="gad"><small>Anzeige</small><h4>Papierlose Fertigung | ePaper-Etiketten für Ihre Halle</h4><p>Weniger Suchzeit, weniger Fehler beim Kommissionieren. Jetzt Beratung anfragen.</p><p class="tr">"produção sem papel. menos tempo procurando, menos erro na separação."</p></div></div>
      <div class="sheet" style="left:33cqw;top:34.4cqw;width:59cqw">${[['data', 'rede', 'formato', 'tema'], ['seg 07', 'instagram', 'reels', 'corte de aço em 3 passos'], ['ter 08', 'linkedin', 'estático', 'Kommissionieren ohne Papier'], ['qua 09', 'tiktok', 'vídeo', 'queijo do atacado pro balcão'], ['qui 10', 'google', 'negócios', 'escova progressiva de sexta']].map((r, i) => `<div style="transition-delay:${.4 + i * .35}s">${r.map(c => `<span>${c}</span>`).join('')}</div>`).join('')}</div>
@@ -686,7 +686,7 @@ addEventListener('resize', () => { clearTimeout(ringT); ringT = setTimeout(reRin
 
 const msgs = document.getElementById('msgs');
 const script = [
-  {t: 'tag', x: '[ ordem: indelével › crew › clube › base ]'},
+  {t: 'tag', x: '[ ordem: indelével › crew › descobridor › base ]'},
   {t: 'in', x: 'Quarta tem webinar e eu quero você a bordo. Indelével, seu lugar já está guardado. Confirma pra mim?', b: 'Tô dentro'},
   {t: 'out', x: 'Tô dentro'},
   {t: 'tag', x: '[ rsvp: indelével ]'},
