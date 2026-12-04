@@ -22,9 +22,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: preparar imagens e vídeos (nomes, HEIC, MOV, duotone, compressão)
+        run: |
+          which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+          pip install pillow pillow-heif
+          python3 tools/prep-img.py || echo "::warning::alguns arquivos de imagem deram erro, veja o log acima"
       - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
       - run: node tools/make-pdf.js
-      - run: mkdir _site && cp -r index.html portfolio.pdf img _site/ && rm -f _site/img/LEIA.md
+      - run: |
+          mkdir _site && cp -r index.html portfolio.pdf img _site/
+          rm -rf _site/img/LEIA.md _site/img/originais _site/img/arquivos.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
       - id: deployment

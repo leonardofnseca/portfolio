@@ -11,6 +11,8 @@ const path = require('path');
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(800);
   await p.evaluate(() => window.__prepPrint());
+  // vídeos viram poster: espera todas as imagens carregarem
+  await p.waitForFunction(() => [...document.images].every(i => i.complete), null, { timeout: 30000 });
   await p.emulateMedia({ media: 'print' });
   await p.pdf({ path: path.join(root, 'portfolio.pdf'), preferCSSPageSize: true, printBackground: true });
   await b.close();

@@ -129,18 +129,23 @@ a{color:inherit}
 @keyframes blink{50%{opacity:.25}}
 .again{position:absolute;font:400 max(11px,.95cqw)/1 'JetBrains Mono',monospace;background:none;border:0;color:var(--mut);cursor:pointer;min-height:32px}
 /* instagram */
-.ig-h{display:flex;gap:1.4cqw;align-items:center}
-.ig-h i{width:6cqw;height:6cqw;border-radius:50%;background:#EDEBE6;flex:none;display:grid;place-items:center;color:#141414;font:900 1.5cqw/1 'Inter Tight',sans-serif;font-style:normal}
-.ig-h b{display:block;font:500 max(11px,1.1cqw)/1.2 'Inter Tight',sans-serif}
-.ig-h small{font:400 max(10px,.9cqw)/1.3 'JetBrains Mono',monospace;color:#bdbdb8}
-.hl{display:flex;gap:1.2cqw;margin:1.4cqw 0 1.2cqw}
+.ig-top{display:flex;align-items:center;gap:.4cqw;margin-bottom:1cqw;font:600 max(11px,1.1cqw)/1 'Inter Tight',sans-serif}
+.ig-top .vf{width:max(11px,1.05cqw);height:max(11px,1.05cqw);flex:none}
+.ig-h{display:flex;gap:1.6cqw;align-items:center}
+.ig-h .av{width:5.4cqw;height:5.4cqw;border-radius:50%;flex:none}
+.ig-st{flex:1;display:flex;justify-content:space-around;text-align:center;font:400 max(9px,.8cqw)/1.2 'Inter Tight',sans-serif;color:#d6d6d2}
+.ig-st b{display:block;font:600 max(11px,1.1cqw)/1.2 'Inter Tight',sans-serif;color:#ecece9}
+.ig-bio{display:grid;margin-top:.9cqw;font:400 max(9px,.82cqw)/1.32 'Inter Tight',sans-serif}
+.ig-bio b{font-weight:600}
+.ig-bio a{color:#a8c7fa}
+.av>span,.hl .duo>span{display:none}
+.hl{display:flex;gap:1.2cqw;margin:1cqw 0 .9cqw}
 .hl span{display:grid;justify-items:center;gap:.4cqw;font:400 max(9px,.75cqw)/1 'JetBrains Mono',monospace;color:#bdbdb8}
-.hl span::before{content:"";width:3.6cqw;height:3.6cqw;border-radius:50%;border:1px solid #555;background:radial-gradient(circle,#3a5e2b,#161616)}
+.hl .duo{width:3.6cqw;height:3.6cqw;border-radius:50%;box-shadow:0 0 0 1px #555}
 .grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:.3cqw}
 .grid9 .duo{aspect-ratio:1;opacity:0;transform:scale(.9);transition:.5s}
 .in .grid9 .duo{opacity:1;transform:none}
 .story{position:absolute;width:11cqw;height:19.6cqw;border-radius:1.2cqw}
-.story b{position:absolute;left:1cqw;top:1.4cqw;z-index:1;font:900 1.7cqw/1 'Inter Tight',sans-serif;color:#fff;letter-spacing:-.02em}
 /* google + planilha */
 .gcard{position:absolute;background:#fff;border-radius:1.4cqw;padding:1.6cqw;box-shadow:0 1.6cqw 3.4cqw -2cqw rgba(0,0,0,.35)}
 .gsearch{border:1px solid #d9d7d1;border-radius:99px;padding:.8cqw 1.4cqw;font-size:max(11px,1.1cqw);color:#333}
@@ -196,8 +201,9 @@ a{color:inherit}
 .lane.l2 .track i{margin:0 .8em}
 /* resto */
 .vids{position:absolute;right:4cqw;top:9cqw;width:50cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:1cqw}
-.vids .duo{aspect-ratio:9/16;border-radius:.8cqw}
-.vids .duo::before{content:"";position:absolute;z-index:1;left:50%;top:50%;width:0;height:0;margin:-1.2cqw 0 0 -.8cqw;border-left:2cqw solid var(--paper);border-top:1.2cqw solid transparent;border-bottom:1.2cqw solid transparent}
+.vids .duo{display:block;aspect-ratio:9/16;border-radius:.8cqw}
+.vids .duo.has-img>span{display:block}
+.vids .duo.play::before{content:"";position:absolute;z-index:1;left:50%;top:50%;width:0;height:0;margin:-1.2cqw 0 0 -.8cqw;border-left:2cqw solid var(--paper);border-top:1.2cqw solid transparent;border-bottom:1.2cqw solid transparent}
 .vids .duo:nth-child(n+4){aspect-ratio:1}
 .go{position:absolute;left:4cqw;bottom:6cqw;display:inline-flex;align-items:center;gap:1.4cqw;background:var(--ink);color:var(--g);text-decoration:none;font:900 3cqw/1 'Inter Tight',sans-serif;letter-spacing:-.03em;padding:1.8cqw 2.6cqw;border-radius:99px;transition:transform .3s,background .3s}
 .go:hover,.go:focus-visible{transform:translateX(.8cqw);background:#000}
@@ -225,11 +231,19 @@ a{color:inherit}
 .dock .pdf:hover,.dock .pdf:focus-visible{color:#2f6a19}
 .hint.gone{opacity:0;pointer-events:none}
 /* imagens reais em duotone: foto em p&b multiplicada sobre o verde */
-.duo>img,.duo>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.15) brightness(1.05);mix-blend-mode:multiply}
-.duo.has-img{background:var(--g)}
+.duo>img,.duo>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.duo.has-img{background:#141414}
 .duo.has-img::after{opacity:.18}
 .duo.has-img>span{display:none}
 
+/* ===== modo ajuste (?ajustar) ===== */
+.ajustar .deck,.ajustar .deck *{cursor:auto}
+.ajustar .nib{display:none!important}
+.ajustar .duo.has-img{outline:1px dashed var(--g);outline-offset:-1px;cursor:grab;touch-action:none}
+.ajustar .duo.has-img.drag{cursor:grabbing}
+.fr-reset{position:absolute;z-index:6;top:6px;right:6px;font:500 11px/1 'JetBrains Mono',monospace;background:#141414;color:var(--g);border:1px solid var(--g);border-radius:99px;padding:5px 8px;cursor:pointer;opacity:0;transition:opacity .2s}
+.duo:hover>.fr-reset,.fr-reset:focus-visible{opacity:1}
+.fr-save{position:fixed;z-index:20;left:2vmin;bottom:2vmin;font:500 13px/1 'JetBrains Mono',monospace;background:#141414;color:var(--g);border:0;border-radius:99px;padding:12px 18px;cursor:pointer;box-shadow:0 6px 20px -8px rgba(0,0,0,.5)}
 /* ===== mobile: abaixo de 700px vira rolagem normal, uma coluna ===== */
 @media (max-width:699px){
   html,body{height:auto;overflow:visible;background:var(--paper)}
@@ -307,7 +321,7 @@ a{color:inherit}
   .again{justify-self:start;font-size:12px}
   .screen{border-radius:26px;padding:14px}
   #bda-m .screen{height:150cqw!important}
-  #checkm8-m .screen{height:auto!important;padding:18px}
+  #checkm8-m .screen{height:auto!important;aspect-ratio:auto!important;padding:18px!important}
   .ph-top{gap:10px;padding:4px 4px 12px;font-size:13px}
   .ph-top i{width:30px;height:30px}
   .ph-top small{font-size:11px}
@@ -318,15 +332,17 @@ a{color:inherit}
   .tg{font-size:10px}
   .typing{padding:11px 13px;gap:4px;border-radius:15px}
   .typing b{width:6px;height:6px}
-  .ig-h{gap:16px}
-  .ig-h i{width:64px;height:64px;font-size:17px}
-  .ig-h b{font-size:14px}.ig-h small{font-size:11px}
+  .ig-top{font-size:15px;gap:5px;margin-bottom:12px}
+  .ig-top .vf{width:15px;height:15px}
+  .ig-h{gap:18px}
+  .ig-h .av{width:72px;height:72px}
+  .ig-st{font-size:12px}.ig-st b{font-size:16px}
+  .ig-bio{font-size:13px;margin-top:12px}
   .hl{gap:12px;margin:16px 0 14px}
   .hl span{font-size:9px;gap:5px}
-  .hl span::before{width:44px;height:44px}
+  .hl .duo{width:52px;height:52px}
   .grid9{gap:3px}
   .story{border-radius:14px}
-  .story b{left:12px;top:16px;font-size:20px}
   .stage>.story{transform:none!important}
   .duo span{left:10px;right:10px;bottom:9px}
   .gcard{border-radius:18px;padding:18px}
@@ -411,7 +427,7 @@ a{color:inherit}
 <div class="deck" id="deck">
 
 <section class="slide" id="capa"><div class="stage" data-hd="portfólio · 2026|belo horizonte">
-  <div class="cap-photo duo" data-src="img/capa.jpg" data-key="capa"><span>sua foto, duotone</span></div>
+  <div class="cap-photo duo" data-key="capa"><span>sua foto, duotone</span></div>
   <div class="cap-left">
     <h1 class="cap-name" aria-label="Leonardo Fonseca"><span class="cn1">Leonardo</span><span class="cn2 serif">Fonseca<span class="cap-ann serif note fade" style="transition-delay:1.2s" aria-hidden="true">eu, no caso<svg class="draw auto" data-d="1800" viewBox="0 0 60 34"><path pathLength="1" d="M2 20 C 18 4, 40 4, 56 16 M46 8 L57 16 L47 26"/></svg></span></span></h1>
     <p class="cap-role mono">analista de marketing.<br>do plano ao <span class="mk auto" data-d="1300">post</span>.</p>
@@ -424,9 +440,9 @@ a{color:inherit}
     <p>Comecei no administrativo, passei por vendas e atendimento técnico e cheguei no marketing pelo caminho mais prático: fazendo.</p>
     <p>Hoje trabalho com marcas bem diferentes entre si, de comunidade de empresários a marca de moda. Muda o canal, muda o tom. O jeito continua o mesmo: entender o que a marca precisa dizer, virar isso em plano e produzir até ficar bom. Depois, olhar os números, porque <span class="mk">achismo</span> já tem gente suficiente cuidando.</p>
   </div>
-  <div class="pol" style="left:50cqw;top:8.5cqw;width:19cqw;height:22cqw;transform:rotate(-5deg)"><div class="duo"><span>foto · feira</span></div><i>feira da indústria, itaúna</i></div>
-  <div class="pol" style="left:72cqw;top:15cqw;width:21cqw;height:25cqw;transform:rotate(4deg)"><div class="duo"><span>foto · shooting</span></div><i>shooting no estacionamento, checkm8</i></div>
-  <div class="pol" style="left:52cqw;top:34cqw;width:17cqw;height:17cqw;transform:rotate(-2deg)"><div class="duo"><span>foto · edição</span></div><i>editando o que alguém gravou</i></div>
+  <div class="pol" style="left:50cqw;top:8.5cqw;width:19cqw;height:22cqw;transform:rotate(-5deg)"><div class="duo" data-key="polaroid-feira"><span>foto · feira</span></div><i>os crachás das feiras</i></div>
+  <div class="pol" style="left:72cqw;top:15cqw;width:21cqw;height:25cqw;transform:rotate(4deg)"><div class="duo" data-key="polaroid-shooting"><span>foto · shooting</span></div><i>shooting no estacionamento, checkm8</i></div>
+  <div class="pol" style="left:52cqw;top:34cqw;width:17cqw;height:17cqw;transform:rotate(-2deg)"><div class="duo" data-key="polaroid-editando"><span>foto · edição</span></div><i>editando o que alguém gravou</i></div>
 </div></section>
 
 <section class="slide" id="semana"><div class="stage" data-hd="uma semana minha|semana-tipo">
@@ -458,7 +474,7 @@ a{color:inherit}
 <section class="slide" id="resto"><div class="stage" data-hd="o resto|tá aqui">
   <h2 class="h2">o resto<br><span class="serif" style="font-weight:400">tá aqui.</span></h2>
   <p class="mono" style="position:absolute;left:4cqw;top:24cqw;width:36cqw">vídeos, peças e bastidor que não couberam aqui.</p>
-  <div class="vids"><div class="duo"><span>vídeo</span></div><div class="duo"><span>vídeo</span></div><div class="duo"><span>vídeo</span></div><div class="duo"><span>peça</span></div><div class="duo"><span>peça</span></div><div class="duo"><span>bastidor</span></div></div>
+  <div class="vids"><a class="duo play" data-key="resto-video-1" href="https://linktr.ee/leonardofnseca" target="_blank" rel="noopener"><span>vídeo</span></a><a class="duo" data-key="resto-foto-2" href="https://linktr.ee/leonardofnseca" target="_blank" rel="noopener"><span>foto</span></a><a class="duo play" data-key="resto-video-3" href="https://linktr.ee/leonardofnseca" target="_blank" rel="noopener"><span>vídeo</span></a><a class="duo" data-key="resto-peca-1" href="https://linktr.ee/leonardofnseca" target="_blank" rel="noopener"><span>bastidor</span></a><a class="duo" data-key="resto-peca-2" href="https://linktr.ee/leonardofnseca" target="_blank" rel="noopener"><span>alinhamento</span></a><a class="duo" data-key="resto-bastidor" href="https://linktr.ee/leonardofnseca" target="_blank" rel="noopener"><span>edição</span></a></div>
   <a class="go" href="https://linktr.ee/leonardofnseca" target="_blank" rel="noopener">abrir o resto <span aria-hidden="true">→</span></a>
 </div></section>
 
@@ -480,6 +496,7 @@ a{color:inherit}
 </div>
 <div class="nib" id="nib"></div>
 <div class="dock"><a class="pdf" href="portfolio.pdf" download="Leonardo-Fonseca-portfolio.pdf">baixar pdf</a><span class="hint">↑ ↓ pra navegar</span></div>
+<script src="img/arquivos.js"></script>
 <script>
 // ===== letreiros da página "o que eu ando olhando": edite as marcas aqui =====
 // sentido: 'esquerda' ou 'direita' · vel: 1 é a velocidade normal, menor é mais lento
@@ -496,7 +513,7 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(pointer: fine)').matches;
 const mobile = matchMedia('(max-width: 699px)').matches;
 const arrow = '<svg class="draw" viewBox="0 0 60 34"><path pathLength="1" d="M2 20 C 18 4, 40 4, 56 16 M46 8 L57 16 L47 26"/></svg>';
-const ph = (t, cls = '') => `<div class="duo ${cls}"><span>${t}</span></div>`;
+const ph = (t, cls = '', key = '') => `<div class="duo ${cls}"${key ? ` data-key="${key}"` : ''}><span>${t}</span></div>`;
 
 const cases = [
   {id: 'bda', name: 'BDA', meta: 'whatsapp + crm', tag: '[ whatsapp + crm ]',
@@ -505,44 +522,47 @@ const cases = [
    sub: 'a régua de um evento', anns: ['o Indelével sempre fica sabendo primeiro', 'no meu primeiro webinar, 15 dos 16 inscritos apareceram'],
    ui: () => `<div class="screen" style="left:33cqw;top:8.5cqw;width:27cqw;height:42.5cqw"><div class="ph-top"><i></i><div>BDA · comunidade<small>régua do webinar</small></div></div><div class="msgs" id="msgs"></div></div>
      <button class="again" id="again" style="left:33cqw;top:51.6cqw">↻ ver a régua de novo</button>
-     ${ph('fluxo no sellflux · 16:9').replace('class="duo ', 'style="position:absolute;right:4cqw;top:8.5cqw;width:30cqw;height:16.9cqw" class="duo ')}
-     ${ph('peça do evento · 9:16').replace('class="duo ', 'style="position:absolute;right:4cqw;top:27.5cqw;width:13cqw;height:23cqw" class="duo ')}
-     ${ph('nps · 16:9').replace('class="duo ', 'style="position:absolute;right:18.5cqw;top:27.5cqw;width:15.5cqw;height:10cqw" class="duo ')}
+     ${ph('fluxo no sellflux · 16:9', '', 'bda-sellflux').replace('class="duo ', 'style="position:absolute;right:4cqw;top:8.5cqw;width:30cqw;height:16.9cqw" class="duo ')}
+     ${ph('peça do evento · 9:16', '', 'bda-peca').replace('class="duo ', 'style="position:absolute;right:4cqw;top:27.5cqw;width:13cqw;height:23cqw" class="duo ')}
+     ${ph('nps · 16:9', '', 'bda-nps').replace('class="duo ', 'style="position:absolute;right:18.5cqw;top:27.5cqw;width:15.5cqw;height:10cqw" class="duo ')}
      <div class="sample">mensagens ilustrativas</div>`},
   {id: 'checkm8', name: 'Checkm8', meta: 'instagram', tag: '[ instagram ]',
    frase: 'Postar roupa é fácil. Fazer alguém querer acompanhar a marca é outro <em>jogo</em>.',
    body: ['Marca de BH entre o streetwear e o luxo despretensioso, com um universo inteiro de xadrez. A Lau cria as peças, e o conteúdo a gente pensa junto: o que vai ao ar, como gravar, que história contar.', 'Da ideia pra frente, é comigo: shooting, gravação, edição, design, legenda e o planejamento da semana inteira de stories e feed. A legenda segue o jeito da marca, com headline em inglês, corpo em português e <span class="mk">zero emoji</span>. E parceria com influenciador sem unboxing forçado.'],
    sub: 'o perfil por dentro', anns: ['story vende, feed constrói', 'a grade é montada antes de qualquer post subir'],
-   ui: () => `<div class="screen" style="left:33cqw;top:8.5cqw;width:27cqw;height:44cqw;padding:1.6cqw"><div class="ig-h"><i>C8</i><div><b>checkm8____</b><small>PLAY AHEAD · BH</small></div></div><div class="hl"><span>ARCHIVE 01</span><span>SHOOTING</span><span>PEÇAS</span><span>BASTIDOR</span></div><div class="grid9">${Array.from({length: 9}, (_, i) => `<div class="duo" style="transition-delay:${.3 + i * .12}s"></div>`).join('')}</div></div>
-     <div class="story duo" style="right:16.5cqw;top:10cqw;transform:rotate(-3deg)"><b>THE FIRST<br>MOVE</b><span>story · 9:16</span></div>
-     <div class="story duo" style="right:4cqw;top:16cqw;transform:rotate(3deg)"><b>NEXT<br>MOVE</b><span>story · 9:16</span></div>`},
+   ui: () => `<div class="screen ig" style="left:33cqw;top:8.5cqw;width:27cqw;height:44cqw;padding:1.6cqw"><div class="ig-top"><b>checkm8____</b><svg class="vf" viewBox="0 0 24 24" role="img" aria-label="verificado"><path fill="#0095F6" d="M12 1.6l2.5 1.8 3.1-.1 1 2.9 2.5 1.9-.9 3 .9 2.9-2.5 1.9-1 2.9-3.1-.1L12 22.4l-2.5-1.8-3.1.1-1-2.9-2.5-1.9.9-2.9-.9-3 2.5-1.9 1-2.9 3.1.1z"/><path fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M7.6 12.3l2.9 2.9 5.9-6"/></svg></div>
+     <div class="ig-h">${ph('perfil', 'av', 'checkm8-perfil')}<div class="ig-st"><span><b>41</b>posts</span><span><b>1.244</b>seguidores</span><span><b>1</b>seguindo</span></div></div>
+     <div class="ig-bio"><b>CHECKM8®</b><span>PLAY AHEAD.</span><span>Based in Brazil. Everywhere else in mind.</span><a>checkm8.com.br</a></div>
+     <div class="hl">${['SPOTTED', '01', '19.10', '01 BTS'].map((t, i) => `<span>${ph('', '', `checkm8-destaque-${i + 1}`)}${t}</span>`).join('')}</div><div class="grid9">${Array.from({length: 9}, (_, i) => `<div class="duo" data-key="checkm8-feed-0${i + 1}" style="transition-delay:${.3 + i * .12}s"></div>`).join('')}</div></div>
+     <div class="story duo" data-key="checkm8-story-1" style="right:16.5cqw;top:10cqw;transform:rotate(-3deg)"><span>story · 9:16</span></div>
+     <div class="story duo" data-key="checkm8-story-2" style="right:4cqw;top:16cqw;transform:rotate(3deg)"><span>story · 9:16</span></div>`},
   {id: 'improve', name: 'Improve', meta: 'google ads + editorial', tag: '[ google ads + editorial ]',
    frase: 'De guindaste em São Paulo a etiqueta eletrônica na <em>Alemanha</em>.',
    body: ['Agência que atende indústria no Brasil e na Europa e negócio de bairro em São Paulo. Pego cerca de dez marcas ao mesmo tempo, do planejamento à postagem: linha editorial, roteiro, legenda, edição de vídeo, copy de anúncio e locução com IA. Só não gravo.', 'Na mesma semana escrevo sobre máquina de dobra de aço, queijo de atacado e escova progressiva. O caso que eu mais gosto é o de um cliente industrial alemão cuja campanha não convertia. Refiz a comunicação inteira no tom pragmático que o mercado de lá espera, com os anúncios de Google <span class="mk">em alemão</span>.'],
    sub: 'dez marcas, um teclado', anns: ['15 títulos de até 30 caracteres. em alemão.', 'um dia, cinco tons diferentes'],
    ui: () => `<div class="gcard" style="left:33cqw;top:8.5cqw;width:31cqw"><div class="gsearch">papierlose fertigung</div><div class="gad"><small>Anzeige</small><h4>Papierlose Fertigung | ePaper-Etiketten für Ihre Halle</h4><p>Weniger Suchzeit, weniger Fehler beim Kommissionieren. Jetzt Beratung anfragen.</p><p class="tr">"produção sem papel. menos tempo procurando, menos erro na separação."</p></div></div>
      <div class="sheet" style="left:33cqw;top:33cqw;width:59cqw">${[['data', 'rede', 'formato', 'tema'], ['seg 07', 'instagram', 'reels', 'corte de aço em 3 passos'], ['ter 08', 'linkedin', 'estático', 'Kommissionieren ohne Papier'], ['qua 09', 'tiktok', 'vídeo', 'queijo do atacado pro balcão'], ['qui 10', 'google', 'negócios', 'escova progressiva de sexta']].map((r, i) => `<div style="transition-delay:${.4 + i * .35}s">${r.map(c => `<span>${c}</span>`).join('')}</div>`).join('')}</div>
-     ${ph('vídeo editado · 9:16').replace('class="duo ', 'style="position:absolute;right:4cqw;top:8.5cqw;width:13cqw;height:23cqw" class="duo ')}
+     ${ph('vídeo editado · 9:16', '', 'improve-video').replace('class="duo ', 'style="position:absolute;right:4cqw;top:8.5cqw;width:13cqw;height:23cqw" class="duo ')}
      <div class="sample">linhas de exemplo</div>`},
   {id: 'presto', name: 'Presto', meta: 'landing page', tag: '[ landing page ]',
    frase: 'B2B não precisa ter cara de <em>planilha</em>.',
    body: ['Startup de Itaúna que vendia pra indústria e ainda estava montando a própria marca. Peguei o branding pela metade e terminei o que faltava.', 'Daí pra frente, o trabalho foi definir como a marca ia se comportar e fazer ela aparecer: social media inteiro, com arte, copy e vídeo, posicionamento, presença na Feira da Indústria de Itaúna e landing page nova. No fim do ano, a ideia do <span class="mk">gifting</span> pros clientes foi minha, e eu tirei do papel.'],
    sub: 'a marca rolando a página', anns: ['o gifting foi ideia minha', 'a feira, a landing e o feed falando a mesma língua'],
-   ui: () => `<div class="browser" style="left:33cqw;top:8.5cqw;width:32cqw;height:43cqw"><div class="bar"><i></i><i></i><i></i><span></span></div><div class="lp"><h5>B2B não precisa ter cara de planilha.</h5>${ph('hero · 16:9').replace('class="duo ', 'style="aspect-ratio:16/9" class="duo ')}<div class="sec"><b>branding</b><p>peguei pela metade e terminei o que faltava.</p></div><div class="sec"><b>social media</b><p>arte, copy e vídeo.</p><div class="row3">${ph('post') + ph('post') + ph('post')}</div></div><div class="sec"><b>feira da indústria</b>${ph('foto da feira').replace('class="duo ', 'style="aspect-ratio:16/9" class="duo ')}</div><div class="sec"><b>gifting de fim de ano</b><p>ideia minha, do conceito à entrega.</p></div><span class="cta">ver material</span></div></div>
-     ${ph('gifting · foto').replace('class="duo ', 'style="position:absolute;right:4cqw;top:8.5cqw;width:24cqw;height:20cqw" class="duo ')}
-     ${ph('post · 1:1').replace('class="duo ', 'style="position:absolute;right:16cqw;top:30.5cqw;width:12cqw;height:12cqw" class="duo ')}
-     ${ph('post · 1:1').replace('class="duo ', 'style="position:absolute;right:4cqw;top:30.5cqw;width:11cqw;height:11cqw" class="duo ')}`},
+   ui: () => `<div class="browser" style="left:33cqw;top:8.5cqw;width:32cqw;height:43cqw"><div class="bar"><i></i><i></i><i></i><span></span></div><div class="lp"><h5>B2B não precisa ter cara de planilha.</h5>${ph('hero · 16:9', '', 'presto-hero').replace('class="duo ', 'style="aspect-ratio:16/9" class="duo ')}<div class="sec"><b>branding</b><p>peguei pela metade e terminei o que faltava.</p></div><div class="sec"><b>social media</b><p>arte, copy e vídeo.</p><div class="row3">${[1, 2, 3].map(n => ph('post', '', `presto-post-${n}`)).join('')}</div></div><div class="sec"><b>lgo advisors</b>${ph('lgo advisors', '', 'presto-lgo-advisors').replace('class="duo ', 'style="aspect-ratio:16/9" class="duo ')}</div><div class="sec"><b>gifting de fim de ano</b><p>ideia minha, do conceito à entrega.</p></div><span class="cta">ver material</span></div></div>
+     ${ph('gifting · foto', '', 'presto-gifting').replace('class="duo ', 'style="position:absolute;right:4cqw;top:8.5cqw;width:24cqw;height:20cqw" class="duo ')}
+     ${ph('post · 1:1', '', 'presto-post-4').replace('class="duo ', 'style="position:absolute;right:16.5cqw;top:30.5cqw;width:11.5cqw;height:11.5cqw" class="duo ')}
+     ${ph('post · 1:1', '', 'presto-post-5').replace('class="duo ', 'style="position:absolute;right:4cqw;top:30.5cqw;width:11.5cqw;height:11.5cqw" class="duo ')}`},
   {id: 'fokus', name: 'Fokus Fit', meta: 'e-commerce', tag: '[ e-commerce ]',
    frase: 'Conteúdo perto o bastante do comercial pra ver virar <em>venda</em>.',
    body: ['E-commerce de equipamentos fitness. O social media era todo meu: ideia de vídeo, referência, gravação, edição, legenda, copy e postagem. Também fazia briefing pra creator, CRM e e-mail marketing.', 'Do outro lado do balcão, acompanhava leads e pedidos e <span class="mk">despachava as vendas</span>. Difícil achar lugar melhor pra ver o que conteúdo vira em venda.'],
    sub: 'do post ao pedido', anns: ['do roteiro ao despacho', 'o mesmo produto no vídeo e no carrinho'],
-   ui: () => `<div class="browser" style="left:33cqw;top:8.5cqw;width:40cqw;height:44cqw"><div class="bar"><i></i><i></i><i></i><span></span></div><div class="prod"><div>${ph('foto do produto').replace('class="duo ', 'class="duo big ')}<div class="thumbs">${ph('') + ph('') + ph('')}</div></div><div><div class="line">nome do produto</div><div class="line" style="width:60%">preço</div><div class="line" style="width:80%"></div><span class="buy">comprar</span></div><div class="cont"><b>conteúdo desse produto</b><div>${ph('vídeo', 'v') + ph('vídeo', 'v') + ph('vídeo', 'v') + ph('post', 'q') + ph('post', 'q')}</div></div></div></div>
-     ${ph('creator · 9:16').replace('class="duo ', 'style="position:absolute;right:4cqw;top:8.5cqw;width:15cqw;height:26.6cqw" class="duo ')}`}
+   ui: () => `<div class="browser" style="left:33cqw;top:8.5cqw;width:40cqw;height:44cqw"><div class="bar"><i></i><i></i><i></i><span></span></div><div class="prod"><div>${ph('foto do produto', 'big', 'fokus-produto')}<div class="thumbs">${[1, 2, 3].map(n => ph('', '', `fokus-mini-${n}`)).join('')}</div></div><div><div class="line">Madball</div><div class="line" style="width:60%">R$ XXX</div><div class="line" style="width:80%"></div><span class="buy">comprar</span></div><div class="cont"><b>conteúdo desse produto</b><div>${[1, 2, 3].map(n => ph('vídeo', 'v', `fokus-video-${n}`)).join('') + [1, 2].map(n => ph('post', 'q', `fokus-post-${n}`)).join('')}</div></div></div></div>
+     ${ph('creator · 9:16', '', 'fokus-creator').replace('class="duo ', 'style="position:absolute;right:4cqw;top:8.5cqw;width:15cqw;height:26.6cqw" class="duo ')}`}
 ];
 const total = 8 + cases.length * 2;
 
 document.getElementById('rows').innerHTML = cases.map((c, i) => {
-  const th = '<span class="th duo"></span>', mt = `<span class="meta">${c.meta} · /0${i + 1}</span>`;
+  const th = `<span class="th duo" data-key="sumario-${c.id}"></span>`, mt = `<span class="meta">${c.meta} · /0${i + 1}</span>`;
   const big = i === 0 ? `<span class="mk auto" data-d="700">${c.name.toUpperCase()}</span>` : `<span>${c.name.toUpperCase()}</span>`;
   const order = [[big, th, mt], [mt, th, big], [big, mt, '<span class="sp"></span>', th], [th, big, mt], [big, '<span class="sp"></span>', mt, th]][i];
   return `<button class="row" data-go="${c.id}">${order.join('')}</button>`;
@@ -675,15 +695,86 @@ for (const el of document.querySelectorAll('.stage > [style]')) {
   if (el.matches('.pol, .story') || (w && w <= 16 && el.matches('.duo'))) el.classList.add('half');
 }
 
-// imagens: cada placeholder vira img/<slide>-<n>.jpg (lista em img/LEIA.md)
+// imagens e vídeos: o script tools/prep-img.py gera img/arquivos.js (window.IMGS) com o que existe na pasta
+const IMGS = window.IMGS || {};
+const setFrame = (el, f) => {
+  const p = {x: 50, y: 50, zoom: 1, ...(f || {})};
+  el.style.objectPosition = `${p.x}% ${p.y}%`;
+  el.style.transformOrigin = `${p.x}% ${p.y}%`;
+  el.style.transform = p.zoom > 1 ? `scale(${p.zoom})` : '';
+  el._frame = p;
+};
+const vidObs = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), {threshold: .1});
 for (const sl of document.querySelectorAll('.slide')) {
   sl.querySelectorAll('.duo').forEach((d, n) => {
-    const key = d.dataset.key || `${sl.id}-${n + 1}`, src = d.dataset.src || `img/${key}.jpg`;
+    const key = d.dataset.key || `${sl.id}-${n + 1}`, f = IMGS[key];
     d.dataset.img = key;
-    const im = new Image();
-    im.onload = () => { im.alt = d.textContent.trim(); im.decoding = 'async'; d.prepend(im); d.classList.add('has-img'); };
-    im.src = src;
+    if (!f) return;
+    let el;
+    if (f.type === 'video' && !reduce) {
+      el = document.createElement('video');
+      el.muted = true; el.loop = true; el.playsInline = true; el.autoplay = true;
+      ['muted', 'loop', 'playsinline', 'autoplay'].forEach(a => el.setAttribute(a, ''));
+      el.preload = 'metadata'; el.poster = `img/${f.poster}`; el.src = `img/${f.file}`;
+      el.setAttribute('aria-hidden', 'true');
+      vidObs.observe(el);
+    } else {
+      el = new Image();
+      el.src = `img/${f.type === 'video' ? f.poster : f.file}`;
+      el.alt = d.querySelector(':scope > span')?.textContent.trim() || '';
+      el.decoding = 'async';
+    }
+    el.dataset.file = f.file;
+    el.draggable = false;
+    setFrame(el, f.frame);
+    d.prepend(el);
+    d.classList.add('has-img');
   });
+}
+
+// modo ajuste: só quando o link termina com ?ajustar
+if (new URLSearchParams(location.search).has('ajustar')) {
+  document.documentElement.classList.add('ajustar');
+  const medias = [...document.querySelectorAll('.duo > img, .duo > video')];
+  for (const m of medias) {
+    const d = m.parentElement;
+    const rb = document.createElement('button');
+    rb.type = 'button'; rb.className = 'fr-reset'; rb.title = 'voltar ao centro';
+    rb.textContent = d.clientWidth < 150 ? '↺' : 'voltar ao centro';
+    rb.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); setFrame(m, {}); });
+    rb.addEventListener('pointerdown', e => e.stopPropagation());
+    d.append(rb);
+    d.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      e.preventDefault(); e.stopPropagation();
+      d.setPointerCapture(e.pointerId); d.classList.add('drag');
+      const r = d.getBoundingClientRect(), p0 = {...m._frame}, x0 = e.clientX, y0 = e.clientY;
+      const move = ev => {
+        const k = 100 / p0.zoom;
+        setFrame(m, {...p0, x: Math.max(0, Math.min(100, p0.x - (ev.clientX - x0) / r.width * k)), y: Math.max(0, Math.min(100, p0.y - (ev.clientY - y0) / r.height * k))});
+      };
+      const up = () => { d.classList.remove('drag'); d.removeEventListener('pointermove', move); d.removeEventListener('pointerup', up); d.removeEventListener('pointercancel', up); };
+      d.addEventListener('pointermove', move); d.addEventListener('pointerup', up); d.addEventListener('pointercancel', up);
+    });
+    d.addEventListener('wheel', e => {
+      e.preventDefault(); e.stopPropagation();
+      const z = Math.max(1, Math.min(2.5, m._frame.zoom * (e.deltaY < 0 ? 1.06 : 1 / 1.06)));
+      setFrame(m, {...m._frame, zoom: +z.toFixed(3)});
+    }, {passive: false});
+  }
+  // no modo ajuste, clicar numa imagem não abre link nem pula de página
+  document.addEventListener('click', e => { if (e.target.closest('.duo.has-img') && !e.target.closest('.fr-reset')) { e.preventDefault(); e.stopPropagation(); } }, true);
+  const save = document.createElement('button');
+  save.type = 'button'; save.className = 'fr-save'; save.textContent = 'salvar enquadramentos';
+  save.addEventListener('click', () => {
+    const out = {};
+    for (const m of medias) { const p = m._frame; out[m.dataset.file] = {x: +p.x.toFixed(1), y: +p.y.toFixed(1), zoom: +p.zoom.toFixed(2)}; }
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 2)], {type: 'application/json'}));
+    a.download = 'enquadramentos.json'; a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  document.body.append(save);
 }
 
 // letreiros: cada faixa repete a lista até cobrir a largura, depois duplica pra o loop não pular
@@ -757,6 +848,9 @@ deck.addEventListener('scroll', () => hint.classList.add('gone'), {once: true});
 // versão estática: tudo no estado final
 const prepPrint = () => {
   run++;
+  document.querySelectorAll('.duo > video').forEach(v => {
+    const im = new Image(); im.src = v.poster; im.alt = ''; im.style.cssText = v.style.cssText; im.dataset.file = v.dataset.file; v.replaceWith(im);
+  });
   stages.forEach(s => s.classList.add('in'));
   document.querySelectorAll('.mk, .draw').forEach(m => m.classList.add('on'));
   clearInterval(auto); auto = null;
