@@ -218,7 +218,9 @@ a{color:inherit}
 .card a{font:500 max(12px,1.35cqw)/1.2 'JetBrains Mono',monospace;color:#EDEBE6;text-decoration:none;padding:1.3cqw 0;border-bottom:1px solid #333;transition:color .2s}
 .card a:first-of-type{border-top:1px solid #333}
 .card a:hover,.card a:focus-visible{color:var(--g);outline:none}
-.sig{margin-top:auto;padding-top:3.2cqw;align-self:flex-end;font:italic 400 4.8cqw/1 'Instrument Serif',serif;color:var(--g);transform:rotate(-5deg);transform-origin:right bottom;white-space:nowrap}
+.rod{margin-top:auto;padding-top:3.2cqw;display:flex;justify-content:space-between;align-items:flex-end;gap:1cqw;font:500 max(12px,1.35cqw)/1.45 'JetBrains Mono',monospace;color:#888}
+.card .rod a{border:0;padding:0;font:500 max(17px,1.9cqw)/1.05 'JetBrains Mono',monospace;color:var(--g);transition:transform .2s}
+.card .rod a:hover,.card .rod a:focus-visible{color:var(--g);transform:translateX(.3cqw)}
 /* cursor e dica */
 .nib{position:fixed;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--g);opacity:.85;pointer-events:none;z-index:9;transition:width .2s,height .2s,margin .2s;display:none}
 .nib.big{width:34px;height:34px;margin:-17px 0 0 -17px}
@@ -400,7 +402,8 @@ a{color:inherit}
   .card{border-radius:20px;padding:24px 22px 20px;margin-top:10px!important}
   .card .lbl{font-size:12px;margin-bottom:12px}
   .card a{font-size:14px;padding:14px 0}
-  .sig{font-size:11cqw;padding-top:26px}
+  .rod{font-size:14px;padding-top:26px;gap:10px}
+  .card .rod a{font-size:20px}
   .hd{order:-3}
   .stage>.pol{aspect-ratio:auto!important;padding:8px 8px 10px}
   .pol i{position:static;height:auto;display:block;margin-top:8px;font-size:15px;line-height:1.05}
@@ -491,7 +494,7 @@ a{color:inherit}
     <a href="https://linktr.ee/leonardofnseca" target="_blank" rel="noopener">linktr.ee/leonardofnseca</a>
     <a href="mailto:leonardoffnseca@gmail.com">leonardoffnseca@gmail.com</a>
     <a href="https://www.instagram.com/leonardofnseca/" target="_blank" rel="noopener">@leonardofnseca</a>
-    <div class="sig">Leonardo Fonseca</div>
+    <div class="rod"><span>leonardo fonseca<br>belo horizonte · 2026</span><a href="https://linktr.ee/leonardofnseca" target="_blank" rel="noopener" aria-label="linktr.ee/leonardofnseca">→</a></div>
   </div>
 </div></section>
 
