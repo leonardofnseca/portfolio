@@ -202,7 +202,8 @@ a{color:inherit}
 /* resto */
 .vids{position:absolute;right:4cqw;top:9cqw;width:50cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:1cqw}
 .vids .duo{display:block;aspect-ratio:9/16;border-radius:.8cqw}
-.vids .duo.has-img>span{display:block}
+.vids .duo.has-img>span,.duo.has-img.cap>span{display:block}
+.duo.has-img.cap>span{text-shadow:0 1px 3px rgba(0,0,0,.7)}
 .vids .duo.play::before{content:"";position:absolute;z-index:1;left:50%;top:50%;width:0;height:0;margin:-1.2cqw 0 0 -.8cqw;border-left:2cqw solid var(--paper);border-top:1.2cqw solid transparent;border-bottom:1.2cqw solid transparent}
 .vids .duo:nth-child(n+4){aspect-ratio:1}
 .go{position:absolute;left:4cqw;bottom:6cqw;display:inline-flex;align-items:center;gap:1.4cqw;background:var(--ink);color:var(--g);text-decoration:none;font:900 3cqw/1 'Inter Tight',sans-serif;letter-spacing:-.03em;padding:1.8cqw 2.6cqw;border-radius:99px;transition:transform .3s,background .3s}
@@ -562,7 +563,7 @@ const cases = [
    body: ['E-commerce de equipamentos fitness. O social media era todo meu: ideia de vídeo, referência, gravação, edição, legenda, copy e postagem. Também fazia briefing pra creator, CRM e e-mail marketing.', 'Do outro lado do balcão, acompanhava leads e pedidos e <span class="mk">despachava as vendas</span>. Difícil achar lugar melhor pra ver o que conteúdo vira em venda.'],
    sub: 'do post ao pedido', anns: ['do roteiro ao despacho', 'o mesmo produto no vídeo e no carrinho'],
    ui: () => `<div class="browser" style="left:33cqw;top:8.5cqw;width:40cqw;height:44cqw"><div class="bar"><i></i><i></i><i></i><span></span></div><div class="prod"><div>${ph('foto do produto', 'big', 'fokus-produto')}<div class="thumbs">${[1, 2, 3].map(n => ph('', '', `fokus-mini-${n}`)).join('')}</div></div><div><div class="line">Medball</div><div class="line" style="width:60%">R$ XXX</div><div class="line" style="width:80%"></div><span class="buy">comprar</span></div><div class="cont"><b>conteúdo desse produto</b><div>${[1, 2, 3].map(n => ph('vídeo', 'v', `fokus-video-${n}`)).join('') + [1, 2].map(n => ph('post', 'q', `fokus-post-${n}`)).join('')}</div></div></div></div>
-     ${ph('creator · 9:16', '', 'fokus-creator').replace('class="duo ', 'style="position:absolute;right:4cqw;top:8.5cqw;width:15cqw;height:26.6cqw" class="duo ')}`}
+     ${ph('creator · 9:16', 'cap', 'fokus-creator').replace('class="duo ', 'style="position:absolute;right:4cqw;top:8.5cqw;width:15cqw;height:26.6cqw" class="duo ')}`}
 ];
 const total = 8 + cases.length * 2;
 
