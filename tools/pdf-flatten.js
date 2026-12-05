@@ -1,19 +1,29 @@
 // Roda dentro da página, só na geração do PDF (tools/make-pdf.js). O site não usa.
 // Troca os efeitos feitos por código, que cada leitor de PDF desenha de um jeito
 // (pontinhos com radial-gradient repetido, aura com filter: blur, camada verde com
-// mix-blend-mode), por imagens prontas com a mesma aparência.
+// mix-blend-mode), por imagens prontas e opacas com a mesma aparência, e tira o que
+// só existe com transparência no PDF (sombras, máscara do chat, degradê dos rótulos).
 window.__flattenForPdf = async (S = 4) => {
   const SS = S;
+  // 0. sombras (box-shadow, drop-shadow) saem no PDF; o anel fino dos destaques do Instagram vira contorno.
+  //    (lido antes do CSS abaixo, que zera todas as box-shadow)
+  for (const el of document.querySelectorAll('.slide *')) {
+    const cs = getComputedStyle(el);
+    if (/drop-shadow/.test(cs.filter)) el.style.filter = cs.filter.replace(/drop-shadow\([^()]*(\([^()]*\)[^()]*)*\)/g, '').trim() || 'none';
+    const ring = cs.boxShadow.match(/^(rgba?\([^)]*\)|#\w+) 0px 0px 0px ([\d.]+)px$/);
+    if (ring) el.style.outline = `${ring[2]}px solid ${ring[1]}`;
+  }
   const css = document.createElement('style');
   css.textContent = `
     .pdf-flat::after{display:none!important}
     .pdf-flat-b::before{display:none!important}
-    .pdf-bg{background:none!important}
-    .pdf-bg>img.pdf-grad{position:absolute;inset:0;width:100%;height:100%;z-index:-1;display:block;pointer-events:none}
     .duo.has-img{background:#161616!important}
     .pdf-tex{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
-    .aura.pdf-flat{background:none!important;filter:none!important;opacity:1!important}
-    .aura.pdf-flat>img{position:absolute;display:block;pointer-events:none}`;
+    .pdf-page{isolation:isolate;background:none!important}
+    .pdf-page>img.pdf-tex{z-index:-1}
+    .slide *,.slide *::before,.slide *::after{box-shadow:none!important;text-shadow:none!important}
+    .pdf-msgs{-webkit-mask-image:none!important;mask-image:none!important;padding-top:0!important;bottom:0!important}
+    .lane>b{background:none!important}`;
   document.head.appendChild(css);
   const loaded = img => img.complete && img.naturalWidth ? Promise.resolve() : new Promise(r => { img.onload = img.onerror = r; });
   const px = v => parseFloat(v) || 0;
@@ -86,30 +96,13 @@ window.__flattenForPdf = async (S = 4) => {
     fotos++;
   }
 
-  // 2. textura do papel e das aberturas escuras: uma imagem do tamanho da página (sem padrão repetido)
+  // 2. fundo de cada página: cor, aura e pontinhos numa imagem só, opaca, atrás de todo o conteúdo
+  //    (sem transparência nem máscara: o Pré-Visualização do Mac desenha essas como bloco cinza)
   const cache = {};
-  for (const st of document.querySelectorAll('.stage')) {
-    const t = afterDots(st);
-    if (!t) continue;
-    const W = st.clientWidth, H = st.clientHeight, k = [W, H, t.step, t.r, t.color, t.alpha].join();
-    if (!cache[k]) {
-      const c = document.createElement('canvas');
-      c.width = Math.round(W * S); c.height = Math.round(H * S);
-      dots(c.getContext('2d'), W, H, t.step, t.r, t.color, t.alpha);
-      cache[k] = c.toDataURL('image/png');
-    }
-    const im = new Image();
-    im.className = 'pdf-tex'; im.alt = ''; im.src = cache[k];
-    st.appendChild(im);
-    st.classList.add('pdf-flat');
-  }
-
-  // 3. auras: o mesmo radial-gradient + blur + opacidade, desenhado numa imagem
-  const auras = {};
-  for (const au of document.querySelectorAll('.aura')) {
+  const auraCanvas = (au, A) => {
     const cs = getComputedStyle(au), w = au.offsetWidth, h = au.offsetHeight;
-    const blur = (cs.filter.match(/blur\(([\d.]+)px\)/) || [0, 0])[1] * 1 || st2cqw(au) * 2;
-    const m = Math.ceil(blur * 3), A = 1.5;
+    const blur = (cs.filter.match(/blur\(([\d.]+)px\)/) || [0, 0])[1] * 1 || au.closest('.stage').clientWidth / 100 * 2;
+    const m = Math.ceil(blur * 3);
     const c = document.createElement('canvas');
     c.width = Math.round((w + 2 * m) * A); c.height = Math.round((h + 2 * m) * A);
     const ctx = c.getContext('2d');
@@ -126,77 +119,54 @@ window.__flattenForPdf = async (S = 4) => {
     ctx.translate((m + w / 2) * A, (m + h / 2) * A);
     ctx.fillStyle = g;
     ctx.beginPath(); ctx.arc(0, 0, Math.min(w, h) / 2 * A, 0, Math.PI * 2); ctx.fill();
-    // ruído de 1 nível na transparência pra não formar faixas no degradê
-    // a cor fica constante (só a transparência varia), pra imagem ficar leve e igual nas cinco aberturas
-    const k = [w, h, blur, cs.opacity, cs.backgroundImage].join();
-    if (!auras[k]) {
-      const id = ctx.getImageData(0, 0, c.width, c.height), p = id.data, op = +cs.opacity;
-      const rgb = base.split(',').map(Number);
-      let seed = 1;
-      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-      for (let i = 0; i < p.length; i += 4) {
-        p[i] = rgb[0]; p[i + 1] = rgb[1]; p[i + 2] = rgb[2];
-        p[i + 3] = p[i + 3] ? Math.max(0, Math.min(255, Math.round(p[i + 3] * op + rnd() - .5))) : 0;
+    return { c, m, op: +cs.opacity };
+  };
+  for (const st of document.querySelectorAll('.stage')) {
+    const t = afterDots(st), W = st.clientWidth, H = st.clientHeight, bg = getComputedStyle(st).backgroundColor;
+    const r0 = st.getBoundingClientRect();
+    const aus = [...st.querySelectorAll(':scope > .aura')].map(au => {
+      const r = au.getBoundingClientRect();
+      return { au, x: r.left - r0.left, y: r.top - r0.top };
+    });
+    const k = [W, H, bg, t && [t.step, t.r, t.color, t.alpha], aus.map(a => [a.x, a.y, a.au.offsetWidth])].join('|');
+    if (!cache[k]) {
+      const c = document.createElement('canvas');
+      c.width = Math.round(W * S); c.height = Math.round(H * S);
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, c.width, c.height);
+      for (const a of aus) {
+        const { c: ac, m, op } = auraCanvas(a.au, S);
+        ctx.globalAlpha = op;
+        ctx.drawImage(ac, (a.x - m) * S, (a.y - m) * S);
+        ctx.globalAlpha = 1;
       }
-      ctx.putImageData(id, 0, 0);
-      auras[k] = c.toDataURL('image/png');
+      if (aus.length) {
+        // ruído de ±1 nível na cor pra o degradê da aura não formar faixas
+        const id = ctx.getImageData(0, 0, c.width, c.height), p = id.data;
+        const b = (bg.match(/\d+/g) || []).map(Number);
+        let seed = 1;
+        const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+        for (let i = 0; i < p.length; i += 4) {
+          if (p[i] === b[0] && p[i + 1] === b[1] && p[i + 2] === b[2]) continue;
+          const n = rnd() - .5;
+          p[i] = Math.round(p[i] + n); p[i + 1] = Math.round(p[i + 1] + n); p[i + 2] = Math.round(p[i + 2] + n);
+        }
+        ctx.putImageData(id, 0, 0);
+      }
+      if (t) dots(ctx, W, H, t.step, t.r, t.color, t.alpha);
+      cache[k] = c.toDataURL('image/png');
     }
     const im = new Image();
-    im.alt = ''; im.src = auras[k];
-    im.style.cssText = `left:${-m}px;top:${-m}px;width:${w + 2 * m}px;height:${h + 2 * m}px`;
-    au.appendChild(im);
-    au.classList.add('pdf-flat');
-  }
-  function st2cqw(el) { return el.closest('.stage').clientWidth / 100; }
-
-  // 4. outros fundos em degradê com transparência (rótulos do repertório): imagem pronta atrás do texto
-  for (const el of document.querySelectorAll('.lane > b')) {
-    const cs = getComputedStyle(el);
-    if (!/linear-gradient/.test(cs.backgroundImage)) continue;
-    const W = el.offsetWidth, H = el.offsetHeight, A = 2;
-    const c = document.createElement('canvas');
-    c.width = Math.round(W * A); c.height = Math.round(H * A);
-    const ctx = c.getContext('2d');
-    // linear-gradient(90deg, cor1 X, cor2): sólido até X, depois some
-    const m = cs.backgroundImage.match(/(rgba?\([^)]*\))\s*(?:calc\(100% - ([\d.]+)px\)|([\d.]+)px)?\s*,\s*(rgba?\([^)]*\))/);
-    const stop = m[2] ? W - px(m[2]) : (m[3] ? px(m[3]) : 0);
-    const g = ctx.createLinearGradient(0, 0, c.width, 0);
-    const rgb = (m[1].match(/\d+/g) || []).slice(0, 3).join(',');
-    g.addColorStop(0, `rgba(${rgb},1)`); g.addColorStop(Math.max(0, Math.min(1, stop / W)), `rgba(${rgb},1)`); g.addColorStop(1, `rgba(${rgb},0)`);
-    ctx.fillStyle = g; ctx.fillRect(0, 0, c.width, c.height);
-    const im = new Image();
-    im.className = 'pdf-grad'; im.alt = ''; im.src = c.toDataURL('image/png');
-    el.prepend(im);
-    el.classList.add('pdf-bg');
+    im.className = 'pdf-tex'; im.alt = ''; im.src = cache[k];
+    st.prepend(im);
+    aus.forEach(a => a.au.remove());
+    st.classList.add('pdf-flat', 'pdf-page');
   }
 
-  // 5. máscara em degradê (topo e pé do chat da BDA): vira uma imagem de máscara pronta
-  for (const el of document.querySelectorAll('.slide *')) {
-    const cs = getComputedStyle(el), mi = cs.maskImage || cs.webkitMaskImage;
-    if (!mi || !/^linear-gradient\(/.test(mi)) continue;
-    const H = el.offsetHeight, W = el.offsetWidth;
-    if (!W || !H) continue;
-    const parts = [], body = mi.slice(16, -1);
-    let depth = 0, cur = '';
-    for (const ch of body) { if (ch === '(') depth++; if (ch === ')') depth--; if (ch === ',' && !depth) { parts.push(cur.trim()); cur = ''; } else cur += ch; }
-    parts.push(cur.trim());
-    const pos = t => { if (!t) return null; let m;
-      if ((m = t.match(/^calc\(100% - ([\d.]+)px\)$/))) return H - +m[1];
-      if ((m = t.match(/^([\d.]+)px$/))) return +m[1];
-      if ((m = t.match(/^([\d.]+)%$/))) return H * m[1] / 100; return null; };
-    const stops = parts.map(pt => { const m = pt.match(/^(rgba?\([^)]*\))\s*(.*)$/); const al = (m[1].match(/rgba\([^)]*,\s*([\d.]+)\)/) || [0, 1])[1] * 1; return [al, pos(m[2])]; });
-    if (stops[0][1] == null) stops[0][1] = 0;
-    if (stops[stops.length - 1][1] == null) stops[stops.length - 1][1] = H;
-    const c = document.createElement('canvas'), A = 2;
-    c.width = Math.max(1, Math.round(W)); c.height = Math.round(H * A);
-    const ctx = c.getContext('2d'), g = ctx.createLinearGradient(0, 0, 0, c.height);
-    for (const [al, y] of stops) g.addColorStop(Math.max(0, Math.min(1, y / H)), `rgba(0,0,0,${al})`);
-    ctx.fillStyle = g; ctx.fillRect(0, 0, c.width, c.height);
-    const url = `url(${c.toDataURL('image/png')})`;
-    for (const k of ['maskImage', 'webkitMaskImage']) el.style[k] = url;
-    for (const k of ['maskSize', 'webkitMaskSize']) el.style[k] = '100% 100%';
-    for (const k of ['maskRepeat', 'webkitMaskRepeat']) el.style[k] = 'no-repeat';
-  }
+  // 3. o que ainda dependia de transparência no PDF
+  //    chat da BDA: sem máscara no topo e no pé, a conversa desde o começo, cortada pela borda do celular
+  const ms = document.getElementById('msgs');
+  if (ms) ms.classList.add('pdf-msgs');
 
   await Promise.all([...document.images].map(loaded));
   return fotos;
