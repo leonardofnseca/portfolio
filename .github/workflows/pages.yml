@@ -33,7 +33,7 @@ jobs:
       - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
       - run: node tools/make-pdf.js
       - run: |
-          mkdir _site && cp -r index.html portfolio.pdf img _site/
+          mkdir _site && cp -r index.html portfolio.pdf portfolio-alta.pdf og.jpg favicon.svg favicon.ico apple-touch-icon.png img _site/
           rm -rf _site/enquadramentos.json _site/img/LEIA.md _site/img/originais _site/img/arquivos.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
