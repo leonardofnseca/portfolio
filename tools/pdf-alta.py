@@ -11,6 +11,7 @@ Uso: python3 tools/pdf-alta.py <pasta-de-saida>
 Imprime um JSON {chave: caminho} com o que gerou.
 """
 import json, subprocess, sys, tempfile
+sys.dont_write_bytecode = True
 from pathlib import Path
 from PIL import Image
 
