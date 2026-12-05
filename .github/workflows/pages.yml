@@ -28,7 +28,7 @@ jobs:
       - name: preparar imagens e vídeos (nomes, HEIC, MOV, duotone, compressão)
         run: |
           which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
-          pip install pillow pillow-heif
+          pip install pillow pillow-heif pikepdf
           python3 tools/prep-img.py || echo "::warning::alguns arquivos de imagem deram erro, veja o log acima"
       - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
       - run: node tools/make-pdf.js
