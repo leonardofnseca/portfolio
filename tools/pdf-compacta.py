@@ -61,6 +61,8 @@ def main():
             continue
         if obj.get('/ImageMask') or int(obj.get('/BitsPerComponent', 8)) != 8:
             continue
+        if obj.get('/Filter') != '/DCTDecode':
+            continue  # texturas e auras (PNG sem perda) ficam como estão
         try:
             im = PdfImage(obj).as_pil_image()
         except Exception:

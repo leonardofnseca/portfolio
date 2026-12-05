@@ -13,6 +13,9 @@ O que faz, nesta ordem:
 3. Vídeos (mov, mp4, m4v): cor original, até 720 px de largura, H.264 sem áudio,
    menos de 3 MB. Saída: img/<nome>.mp4 e um poster img/<nome>.jpg
    (se existir uma imagem com o mesmo nome, ela vira o poster).
+3b. Tira os metadados (GPS, modelo do celular, datas, software) de todos os
+   originais e das saídas, sem recomprimir: usa o exiftool e guarda só a
+   orientação e o perfil de cor, que mudam como a imagem aparece.
 4. Se existir enquadramentos.json na pasta do projeto, aplica a posição e
    o zoom de cada arquivo.
 5. Gera img/arquivos.js, a lista que o site lê.
@@ -97,11 +100,30 @@ def gather(state):
             if (old.suffix.lower() in VID_EXT) == (kind == 'video'):
                 old.unlink()
         shutil.move(str(f), dest)
+        strip_meta(dest)
         moved.append((rel, dest.name))
     for d in sorted((p for p in IMG.rglob('*') if p.is_dir() and p != ORIG and ORIG not in p.parents), reverse=True):
         if not any(d.iterdir()):
             d.rmdir()
     return moved
+
+EXIFTOOL = shutil.which('exiftool')
+_warned = []
+
+def strip_meta(path):
+    """Remove EXIF/XMP/IPTC/QuickTime (GPS, aparelho, datas, software) sem recomprimir.
+    Fica só a orientação (fotos) e o perfil de cor. Devolve o hash de antes se o arquivo mudou."""
+    if not EXIFTOOL:
+        if not _warned:
+            print('  aviso: instale o exiftool para tirar GPS e metadados das fotos (apt install libimage-exiftool-perl)')
+            _warned.append(1)
+        return None
+    before = sha(path)
+    cmd = [EXIFTOOL, '-q', '-q', '-m', '-overwrite_original', '-P', '-all=', '--icc_profile:all']
+    if path.suffix.lower() not in VID_EXT:
+        cmd += ['-tagsfromfile', '@', '-exif:Orientation']
+    subprocess.run(cmd + [str(path)], capture_output=True)
+    return before if sha(path) != before else None
 
 def color(im):
     return ImageOps.exif_transpose(im).convert('RGB')
@@ -139,7 +161,7 @@ def video(src, dest_mp4, dest_poster, poster_src, budget_kb, duo):
     for _ in range(4):
         run(['ffmpeg', '-y', '-v', 'error', '-i', str(src), '-vf', vf, '-an', '-c:v', 'libx264', '-preset', 'slow',
              '-profile:v', 'high', '-b:v', f'{kbps}k', '-maxrate', f'{int(kbps * 1.3)}k', '-bufsize', f'{kbps * 2}k',
-             '-movflags', '+faststart', str(dest_mp4)])
+             '-map_metadata', '-1', '-movflags', '+faststart', str(dest_mp4)])
         if dest_mp4.stat().st_size < 3 * 1024 * 1024:
             break
         kbps = int(kbps * .75)
@@ -159,6 +181,12 @@ def main():
     moved = gather(state)
     for a, b in moved:
         print(f'  original: {a} -> originais/{b}')
+    # originais e saídas que ainda tiverem metadados: limpa e lembra o hash antigo, pra não reprocessar à toa
+    was = {}
+    for f in sorted(p for p in IMG.rglob('*') if p.is_file() and p.suffix.lower() in IMG_EXT | VID_EXT):
+        old_hash = strip_meta(f)
+        if old_hash:
+            was[f.relative_to(IMG).as_posix()] = old_hash
     groups = {}
     for f in sorted(ORIG.iterdir()):
         key, ext = clean_name(f.name)
@@ -171,8 +199,10 @@ def main():
         budget = 300 if key in BIG else 150
         srcs = [g[k] for k in ('image', 'video') if k in g]
         src_hash = f'v{VERSION}:' + ':'.join(sha(s) for s in srcs)
+        src_was = f'v{VERSION}:' + ':'.join(was.get(s.relative_to(IMG).as_posix()) or sha(s) for s in srcs)
         old = state.get(key, {})
-        outs_ok = old.get('src') == src_hash and all((IMG / o).exists() and sha(IMG / o) == h for o, h in old.get('out', {}).items())
+        outs_ok = old.get('src') in (src_hash, src_was) and all(
+            (IMG / o).exists() and h in (sha(IMG / o), was.get(o)) for o, h in old.get('out', {}).items())
         try:
             if outs_ok:
                 entry = old
@@ -190,6 +220,8 @@ def main():
             entry = {k: v for k, v in entry.items() if k not in ('src', 'out', 'frame')}
             entry['src'] = src_hash
             outs = [entry['file']] + ([entry['poster']] if entry.get('poster') else [])
+            for o in outs:
+                strip_meta(IMG / o)
             entry['out'] = {o: sha(IMG / o) for o in outs}
             fr = frames.get(entry['file']) or (frames.get(entry.get('poster')) if entry.get('poster') else None) or old.get('frame')
             if fr:
