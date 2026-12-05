@@ -462,7 +462,7 @@ a{color:inherit}
 <body>
 <div class="deck" id="deck">
 
-<section class="slide" id="capa"><div class="stage" data-hd="portfólio · 2026|belo horizonte">
+<section class="slide" id="capa"><div class="stage" data-hd="portfólio · 2026|belo horizonte, mg">
   <div class="cap-photo duo" data-key="capa"></div>
   <div class="cap-left">
     <h1 class="cap-name" aria-label="Leonardo Fonseca"><span class="cn1">Leonardo</span><span class="cn2 serif">Fonseca<span class="cap-ann serif note fade" style="transition-delay:1.2s" aria-hidden="true">eu, no caso<svg class="draw auto" data-d="1800" viewBox="0 0 60 34"><path pathLength="1" d="M2 20 C 18 4, 40 4, 56 16 M46 8 L57 16 L47 26"/></svg></span></span></h1>
@@ -471,7 +471,7 @@ a{color:inherit}
   </div>
 </div></section>
 
-<section class="slide" id="sobre"><div class="stage" data-hd="sobre|oi">
+<section class="slide" id="sobre"><div class="stage" data-hd="sobre|a parte que não cabe no currículo">
   <h2 class="oi">Oi, eu sou o <span class="serif mk auto" data-d="600">Leo</span>.</h2>
   <div class="bio">
     <p>Comecei no administrativo, passei por vendas e atendimento técnico e cheguei no marketing pelo caminho mais prático: <span class="mk">fazendo</span>.</p>
@@ -482,40 +482,40 @@ a{color:inherit}
   <div class="pol" style="left:52cqw;top:34cqw;width:17cqw;height:17cqw;transform:rotate(-2deg)"><div class="duo" data-key="polaroid-editando"></div><i>editando o que alguém gravou</i></div>
 </div></section>
 
-<section class="slide" id="semana"><div class="stage" data-hd="uma semana minha|semana-tipo">
+<section class="slide" id="semana"><div class="stage" data-hd="uma semana minha|a rotina sem filtro">
   <h2 class="h2">uma semana <span class="serif" style="font-weight:400">minha</span></h2>
   <div class="days" id="days"></div>
   <div class="box" id="box"><span class="mono mut">caixa de ferramentas · pode arrastar</span></div>
 </div></section>
 
-<section class="slide" id="tom"><div class="stage" data-hd="mesma mensagem|outra marca">
+<section class="slide" id="tom"><div class="stage" data-hd="mesma mensagem|cinco marcas, uma sexta-feira">
   <h2 class="h2">mesma mensagem,<br><span class="serif" style="font-weight:400">outra marca.</span></h2>
   <div class="msgbox"><p class="msg" id="msg" aria-live="polite"></p></div>
   <div class="switch" id="switch"></div>
   <div class="tip note">clica numa marca ↓</div>
 </div></section>
 
-<section class="slide" id="cases"><div class="stage" data-hd="cases|[ 05 ]">
+<section class="slide" id="cases"><div class="stage" data-hd="cases|agora a parte boa">
   <div class="start serif note">do mais recente pro mais antigo ↓</div>
   <div class="rows" id="rows"></div>
 </div></section>
 
 <div id="casesWrap" style="display:contents"></div>
 
-<section class="slide" id="refs"><div class="stage" data-hd="o que eu ando olhando|repertório">
+<section class="slide" id="refs"><div class="stage" data-hd="o que eu ando olhando|as abas que nunca fecho">
   <h2 class="h2">o que eu ando <span class="serif" style="font-weight:400">olhando</span></h2>
   <div class="marq" id="marq"></div>
   <div class="porai note">e por aí vai</div>
 </div></section>
 
-<section class="slide" id="resto"><div class="stage" data-hd="o resto|tá aqui">
+<section class="slide" id="resto"><div class="stage" data-hd="o resto|tem mais no link">
   <h2 class="h2">o resto<br><span class="serif" style="font-weight:400">tá aqui.</span></h2>
   <p class="mono" style="position:absolute;left:4cqw;top:24cqw;width:36cqw">vídeos, peças e bastidores que não couberam nas outras páginas.</p>
   <div class="vids"><a class="duo play" data-key="resto-video-1" href="https://linktr.ee/leonardofnseca" target="_blank" rel="noopener"><span>vídeo</span></a><a class="duo" data-key="resto-foto-2" href="https://linktr.ee/leonardofnseca" target="_blank" rel="noopener"><span>atendente de IA</span></a><a class="duo play" data-key="resto-video-3" href="https://linktr.ee/leonardofnseca" target="_blank" rel="noopener"><span>vídeo</span></a><a class="duo" data-key="resto-peca-1" href="https://linktr.ee/leonardofnseca" target="_blank" rel="noopener"><span>bastidores</span></a><a class="duo" data-key="resto-peca-2" href="https://linktr.ee/leonardofnseca" target="_blank" rel="noopener"><span>alinhamento</span></a><a class="duo" data-key="resto-bastidor" href="https://linktr.ee/leonardofnseca" target="_blank" rel="noopener"><span>edição</span></a></div>
   <a class="go" href="https://linktr.ee/leonardofnseca" target="_blank" rel="noopener">abrir o resto <span aria-hidden="true">→</span></a>
 </div></section>
 
-<section class="slide" id="fim"><div class="stage" data-hd="obrigado|até já">
+<section class="slide" id="fim"><div class="stage" data-hd="obrigado|fim. por enquanto.">
   <div class="fim-l">
     <div class="tchau">obrigado.<svg class="draw auto" data-d="700" viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 19 C 50 9, 96 25, 150 15 S 248 8, 296 15"/></svg></div>
     <p class="fim-p">Se você chegou até aqui, a gente já devia estar conversando.</p>
@@ -608,14 +608,14 @@ document.getElementById('rows').innerHTML = cases.map((c, i) => {
 }).join('');
 
 document.getElementById('casesWrap').outerHTML = cases.map((c, i) => `
-<section class="slide" id="${c.id}"><div class="stage dark" data-hd="/0${i + 1} · ${c.name.toLowerCase()}|${c.meta}">
+<section class="slide" id="${c.id}"><div class="stage dark" data-hd="/0${i + 1} · ${c.name.toLowerCase()}|o caso">
   <div class="aura" style="${i % 2 ? 'left:-26cqw;bottom:-34cqw' : 'right:-24cqw;bottom:-30cqw'}"></div>
   <div class="num">/0${i + 1}</div><div class="ctag mono note">${c.tag}</div>
   <div class="ocol"><div class="cname">${c.name}</div>
   <h2 class="frase fade">${c.frase}</h2>
   <div class="body fade" style="transition-delay:.4s">${c.body.map(p => `<p>${p}</p>`).join('')}</div></div>
 </div></section>
-<section class="slide" id="${c.id}-m"><div class="stage" data-hd="/0${i + 1} · ${c.name.toLowerCase()}|${c.sub}" data-case="${c.id}">
+<section class="slide" id="${c.id}-m"><div class="stage" data-hd="/0${i + 1} · ${c.name.toLowerCase()}|por dentro" data-case="${c.id}">
   <div class="mleft"><div class="mname">${c.name}</div><div class="mono mut">${c.sub}</div></div>
   <div class="anns">${c.anns.map((a, k) => `<div class="ann serif note fade" style="transition-delay:${1 + k * .8}s">${a}${arrow.replace('class="draw"', `class="draw auto" data-d="${1400 + k * 800}"`)}</div>`).join('')}</div>
   ${c.ui()}
