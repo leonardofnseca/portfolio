@@ -144,11 +144,11 @@ a{color:inherit}
 .cont .fq2{grid-column:span 2}.cont .pair{grid-template-columns:1fr 1fr}
 @media (hover:hover) and (pointer:fine){.leg{opacity:0;transition:opacity .2s}.fig .duo:hover+.leg,.fig .pair:hover+.leg{opacity:1}}
 @media print{.leg{opacity:1!important}}
-.lang{font:inherit;color:inherit;letter-spacing:inherit;background:none;border:0;padding:.6em .2em;margin:-.6em 1.2em -.6em -.2em;cursor:pointer}
-.lang i{font-style:normal;opacity:.4;transition:opacity .2s}
-.lang i.on{opacity:1}
-.lang:hover i{opacity:.75}.lang:hover i.on{opacity:1}
-.lang:focus-visible{outline:1px solid currentColor;outline-offset:2px;border-radius:2px}
+.lang{position:absolute;z-index:3;top:2.4cqw;right:2cqw;font:400 max(12px,1.05cqw)/1 'JetBrains Mono',monospace;color:var(--mut);background:rgba(241,240,236,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:0;border-radius:99px;padding:.75em 1.1em;cursor:pointer;min-height:32px}
+.lang i{font-style:normal;transition:color .2s}
+.lang i.on{color:#2f6a19;font-weight:700}
+.lang:hover i:not(.on){color:var(--ink)}
+.lang:focus-visible{outline:2px solid #2f6a19;outline-offset:2px}
 .screen{position:absolute;background:#141414;border-radius:2cqw;padding:1.2cqw;color:#ecece9;box-shadow:0 2cqw 4cqw -2cqw rgba(0,0,0,.5);overflow:hidden}
 /* whatsapp */
 .ph-top{display:flex;align-items:center;gap:.8cqw;padding:.4cqw .4cqw 1cqw;border-bottom:1px solid #2a2a2a;font-size:max(11px,1.05cqw)}
@@ -315,6 +315,7 @@ a{color:inherit}
   .dock{right:12px;bottom:12px}
   /* capa */
   #capa .hd{right:auto}
+  #capa .lang{position:absolute!important;inset:calc(var(--capa-foto,62px) + 12px) 12px auto auto!important;width:auto!important;height:32px;min-height:0;padding:0 14px}
   #capa .cap-photo{order:-2;width:calc(100% + 40px)!important;max-width:none;margin:-2px -20px 0!important;aspect-ratio:4/5;height:auto}
   .cap-left{gap:22px}
   .cap-name{position:relative;padding-top:58px}
@@ -485,6 +486,7 @@ a{color:inherit}
 <div class="deck" id="deck">
 
 <section class="slide" id="capa"><div class="stage" data-hd="hd.capa.l|hd.capa.c">
+  <button class="lang" type="button"><i data-l="pt">pt</i> / <i data-l="en">en</i></button>
   <div class="cap-photo duo" data-key="capa"></div>
   <div class="cap-left">
     <h1 class="cap-name" aria-label="Leonardo Fonseca"><span class="cn1">Leonardo</span><span class="cn2 serif">Fonseca<span class="cap-ann serif note fade" style="transition-delay:1.2s" aria-hidden="true"><span data-i18n="capa.ann">eu, no caso</span><svg class="draw auto" data-d="1800" viewBox="0 0 60 34"><path pathLength="1" d="M2 20 C 18 4, 40 4, 56 16 M46 8 L57 16 L47 26"/></svg></span></span></h1>
@@ -661,7 +663,7 @@ const stages = [...document.querySelectorAll('.stage')];
 stages.forEach((s, i) => {
   const [l, c] = (s.dataset.hd || '|').split('|');
   const hv = x => x.startsWith('hd.') ? `<span data-i18n="${x}">${T(x)}</span>` : `<span>${x}</span>`;
-  s.insertAdjacentHTML('afterbegin', `<div class="hd">${hv(l)}${hv(c)}<span><button class="lang" type="button"><i data-l="pt">pt</i> / <i data-l="en">en</i></button>${String(i + 1).padStart(2, '0')} / ${total}</span></div>`);
+  s.insertAdjacentHTML('afterbegin', `<div class="hd">${hv(l)}${hv(c)}<span>${String(i + 1).padStart(2, '0')} / ${total}</span></div>`);
 });
 
 const week = [0, 1, 2, 3, 4].map(i => [`semana.d${i}`, `semana.t${i}`]);
